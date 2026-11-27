@@ -6,8 +6,10 @@
 einer Karte.** Live Track Internet bringt die Internetausfälle, die Cloudflare
 Radar irgendwo auf der Welt erfasst, mit ihrer Ursache auf Ihre
 Home-Assistant-Karte. Es zeichnet außerdem jedes Seekabel mit seinen
-Anlandepunkten und die Glasfaser- und Richtfunkverbindungen zwischen Orten, die
-die ITU erfasst. Nennt ein Ausfall ein Kabel, wird dieses Kabel rot gezeichnet.
+Anlandepunkten, die Glasfaser- und Richtfunkverbindungen zwischen Orten, die
+die ITU erfasst, und die Glasfaserstrecken von 36 Netzen aus den öffentlichen
+Daten des Open Fibre Data Standard. Nennt ein Ausfall ein Kabel, wird dieses
+Kabel rot gezeichnet.
 
 > **Live Track Internet ist ein Modul von Live Track**, einer Familie von
 > Home-Assistant-Integrationen, die alles, was sich bewegt, und das Wetter,
@@ -21,12 +23,13 @@ die ITU erfasst. Nennt ein Ausfall ein Kabel, wird dieses Kabel rot gezeichnet.
 > etwas? [Schlagen Sie es vor](#helfen-sie-mit-es-zu-erweitern), oder fügen Sie
 > es selbst hinzu: Wir helfen Ihnen dabei.
 
-**Status: 0.3.4, veröffentlicht.** Im Katalog des Marketplace ([Installation
+**Status: 0.4.0, veröffentlicht.** Im Katalog des Marketplace ([Installation
 unten](#installation-schritt-für-schritt)).
 
 Eigenes Werk von StrausbergAutomationWorks. Nicht verbunden mit oder
 unterstützt von Cloudflare, Tristan Hotham, TeleGeography, der Internationalen
-Fernmeldeunion (ITU) oder einem Kabeleigentümer oder Netzbetreiber.
+Fernmeldeunion (ITU), der Internet Society, dem Projekt Open Telecoms Data
+oder einem Kabeleigentümer oder Netzbetreiber.
 
 > ⚠ **Keine Überwachung Ihrer eigenen Internetverbindung.** Die Ausfälle sind
 > Einträge, die Menschen bei Cloudflare schreiben, oft Stunden nach Beginn
@@ -69,7 +72,7 @@ Alle sind zu Beginn **aus**: Setzen Sie ein Häkchen, um sie zu zeigen.
 |---|---|---|
 | **Alle Kabel**: jedes Seekabel, 608 in Betrieb und 105 geplant, als dünne Linien; ein Klick zeigt Name, Eigentümer, Länge und Anlandeländer | die ganze Welt | Tristan Hothams Datensatz der Kabeldaten von TeleGeography, mit der Integration ausgeliefert |
 | **Anlandepunkte**: die 1.928 Orte, an denen Kabel an Land gehen, als kleine Punkte | die ganze Welt | dasselbe |
-| **Landverbindungen**: Glasfaser- und Richtfunkverbindungen zwischen Orten an Land, gerade von einem Knoten zum nächsten gezeichnet | die Länder, in denen die ITU sie gesammelt hat ([wo](#wo-es-funktioniert)) | ITU Broadband Maps (BBmaps), einmal pro Woche von Ihrem Home Assistant abgerufen |
+| **Landverbindungen**: Glasfaser- und Richtfunkverbindungen zwischen Orten an Land, gerade von einem Knoten zum nächsten gezeichnet, und Glasfaserstrecken entlang ihres ungefähren Verlaufs | die Länder, in denen die ITU sie gesammelt hat, und 36 Netze in 31 Ländern ([wo](#wo-es-funktioniert)) | ITU Broadband Maps (BBmaps), einmal pro Woche von Ihrem Home Assistant abgerufen; die öffentlichen Daten des Open Fibre Data Standard (OFDS), mit der Integration ausgeliefert |
 
 ### Mit Ihrem eigenen kostenlosen Schlüssel oder Konto
 
@@ -95,10 +98,13 @@ Es ist in wenigen Minuten erstellt: [Schritt für Schritt unten](#kostenlose-sch
 | **Ozeanien** | etwa 1.400 Landverbindungen | ITU Broadband Maps | nichts |
 | **Russland, Nord- und Ostasien** | etwa 1.500 Landverbindungen | ITU Broadband Maps | nichts |
 | **Süd- und Südostasien** | etwa 9.500 Landverbindungen | ITU Broadband Maps | nichts |
+| **31 Länder auf sechs Kontinenten** | die Glasfaserstrecken von 36 Netzen, insgesamt etwa 3.100 | öffentliche OFDS-Daten | nichts |
 
 Die Zahlen der Verbindungen wurden am 25. November 2026 gemessen und sind grob:
 Jede Verbindung wird nach ihrem ersten Ende gezählt. Die ITU veröffentlicht
-insgesamt etwa 40.000 Verbindungen.
+insgesamt etwa 40.000 Verbindungen. Die OFDS-Strecken wurden am 27. November
+2026 gezählt; jedes Netz steht in
+[CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md).
 
 ⚠ **Die Abdeckung mit Landverbindungen ist ungleichmäßig.** Die ITU zeigt, was
 Netzbetreiber und Regulierungsbehörden ihr gegeben haben. Manche Länder sind
@@ -201,7 +207,8 @@ Veröffentlichung und starten neu.
    Token können Sie später hinzufügen.
 4. **Landverbindungen von der ITU**: Lassen Sie das Häkchen gesetzt. Entfernen
    Sie es, wenn Ihr Home Assistant die Verbindungen nicht einmal pro Woche von
-   der ITU abrufen soll (etwa 1 MB).
+   der ITU abrufen soll (etwa 1 MB). Ohne das Häkchen entfällt die ganze Ebene
+   Landverbindungen, die OFDS-Strecken mit ihr.
 5. Wählen Sie **OK**.
 
 Das ist alles. Der Eintrag heißt **Cloudflare Radar** mit einem Token oder
@@ -210,8 +217,9 @@ Ausfall doppelt zeichnen, deshalb wird er abgelehnt.
 
 * Die Ebenen der Kabel und Anlandepunkte sind sofort da.
 * Mit einem Token erscheinen offene Ausfälle innerhalb einer Minute.
-* Die Landverbindungen erscheinen einige Minuten nach der Einrichtung, wenn
-  der erste Abruf bei der ITU fertig ist.
+* In der Ebene der Landverbindungen sind die OFDS-Strecken sofort da; die
+  Verbindungen der ITU erscheinen einige Minuten nach der Einrichtung, wenn der
+  erste Abruf bei der ITU fertig ist.
 
 Jede Ebene ist zu Beginn aus. Setzen Sie in der Ebenensteuerung der Karte ein
 Häkchen, um sie zu sehen
@@ -470,9 +478,17 @@ und Regulierungsbehörden. Jede Verbindung wird so gezeichnet, wie die ITU sie
 veröffentlicht: als gerade Linie von einem Knoten zum nächsten, nicht als der
 Weg, den das Kabel im Gelände nimmt.
 
+Daneben die Glasfaserstrecken von 36 Netzen in 31 Ländern aus den öffentlichen
+Daten des Open Fibre Data Standard (OFDS, <https://ofds.info>). Das OFDS-Projekt
+hat jedes Netz von einer Karte digitalisiert, die sein Betreiber, eine
+Regulierungsbehörde oder ein Bericht veröffentlicht hat. Diese Linien folgen
+einem Weg im Gelände, aber nur ungefähr: Nach Angabe des Projekts können die
+Netzknoten ungenau liegen, und die Wege zwischen ihnen sind oft nur angedeutet,
+in mehreren Netzen nach Fahrtrouten geschätzt.
+
 | Linie | Was sie ist |
 |---|---|
-| Pflaume | Glasfaser, in Betrieb |
+| Pflaume | Glasfaser, in Betrieb (aus beiden Quellen) |
 | Gelb mit schwarzem Rand | Richtfunk, in Betrieb |
 | Orange | geplant, vorgeschlagen oder im Bau (Richtfunk mit schwarzem Rand) |
 | Grau | ohne Angabe des Zustands (Richtfunk mit schwarzem Rand) |
@@ -482,12 +498,14 @@ oliv oder khaki als gelb; der schwarze Rand unterscheidet sie von Glasfaser.
 
 ⚠ Die ITU erfasst für eine Verbindung keinen Betreiber, keinen Namen, keine
 Kapazität und kein Datum, deshalb ist eine Verbindung nicht anklickbar, und
-kein Ausfall wird ihr zugeordnet.
+kein Ausfall wird ihr zugeordnet. Die OFDS-Strecken werden genauso gezeichnet:
+nicht anklickbar und keinem Ausfall zugeordnet.
 
-Ihr Home Assistant ruft die ganze Ebene einmal pro Woche bei der ITU ab, an
-seinem eigenen Wochentag und zu seiner eigenen Stunde, und bewahrt sie auf.
-Schlägt ein Abruf fehl oder kommt er unvollständig zurück, bleibt die letzte
-gute Kopie, gleich wie alt.
+Ihr Home Assistant ruft die Verbindungen der ITU einmal pro Woche ab, an seinem
+eigenen Wochentag und zu seiner eigenen Stunde, und bewahrt sie auf. Schlägt
+ein Abruf fehl oder kommt er unvollständig zurück, bleibt die letzte gute
+Kopie, gleich wie alt. Die OFDS-Strecken werden mit der Integration
+ausgeliefert und ändern sich nur mit einer neuen Version.
 
 ---
 
@@ -526,8 +544,8 @@ damit Ihre Datenbank damit nicht wächst.
 **Über Ihren Standort.** Nichts. Der Standort Ihres Zuhauses wird nur in Ihrem
 Home Assistant verwendet, um die Entfernung jeder Markierung zu berechnen.
 Cloudflare erhält Ihr Token und den Zeitraum der Anfrage; die ITU erhält die
-Anfrage nach ihren Verbindungen. Die Kabeldaten werden mit der Integration
-ausgeliefert und nicht heruntergeladen. Jeder Dienst sieht Ihre
+Anfrage nach ihren Verbindungen. Die Kabeldaten und die OFDS-Strecken werden
+mit der Integration ausgeliefert und nicht heruntergeladen. Jeder Dienst sieht Ihre
 Internetadresse, wie jede Website.
 
 **Wie viel.** Größen gemessen am 25. November 2026, wenn die Tabelle nichts
@@ -538,7 +556,7 @@ anderes sagt.
 | Cloudflare Radar, Ausfälle | eine Anfrage alle 15 Minuten, mit Ihrem Token: die Einträge der letzten 24 Stunden | 447 Byte über die Leitung (ein Eintrag) | ein abgelehntes Token beendet die Anfragen und bittet Sie um ein neues. HTTP 429: wartet so lange, wie Cloudflare verlangt, oder 15 Minuten, verdoppelt bis zu 2 Stunden. Andere Fehler: neuer Versuch nach 15, 30 und 60 Minuten, dann alle 2 Stunden. Die letzte gute Antwort wird 2 Stunden behalten; danach verschwinden die Markierungen |
 | Cloudflare Radar, Orte | die Mittelpunkte der Länder einmal am Tag; der Punkt einer Region beim ersten Mal, wenn ein Eintrag sie nennt, dann aufbewahrt | die Länderliste: 36.905 Byte (23. November 2026) | die vorhandene Kopie bleibt in Gebrauch |
 | ITU Broadband Maps | die ganze Ebene einmal pro Woche, in 9 Anfragen im Abstand von 3 Sekunden, zusammen etwa 36 Sekunden | etwa 0,9 MB über die Leitung (111.537 Byte je 5.000 Verbindungen) | HTTP 429: wartet so lange, wie die ITU verlangt, oder eine Stunde, verdoppelt bis zu einem Tag. Andere Fehler: neuer Versuch am nächsten Tag. Die letzte gute Kopie bleibt |
-| Ihr Browser | von Ihrem Home Assistant, nicht aus dem Internet: die Kabeldatei, wenn **Alle Kabel** angehakt ist, die Anlandepunkte, wenn **Anlandepunkte** angehakt ist, und die Verbindungsdatei, wenn **Landverbindungen** angehakt ist | Kabel 113.323 Byte; Anlandepunkte 38.160 Byte; Verbindungen 296.105 Byte | |
+| Ihr Browser | von Ihrem Home Assistant, nicht aus dem Internet: die Kabeldatei, wenn **Alle Kabel** angehakt ist, die Anlandepunkte, wenn **Anlandepunkte** angehakt ist, und die Verbindungsdatei, wenn **Landverbindungen** angehakt ist | Kabel 113.323 Byte; Anlandepunkte 38.160 Byte; Verbindungen 480.561 Byte (die Verbindungen der ITU und die OFDS-Strecken, 27. November 2026) | |
 
 Entfernen Sie das Häkchen bei **Landverbindungen von der ITU** (**Neu
 konfigurieren**), um den wöchentlichen Abruf zu beenden. Löschen Sie den
@@ -656,6 +674,15 @@ Sagen Sie es uns unter
   Integration zeichnet sie so, wie die ITU sie veröffentlicht, auf
   3 Dezimalstellen gerundet (etwa 110 m), wiederholte Verbindungen derselben
   Art nur einmal.
+* **Glasfaserstrecken an Land**: die öffentlichen Daten des Open Fibre Data
+  Standard, <https://ofds.info>, aus dem Repository des Projekts Open Telecoms
+  Data <https://github.com/Open-Telecoms-Data/OFDS-public-data>. Mit Erlaubnis
+  von Steve Song (Internet Society) weiterveröffentlicht, der darum bat,
+  ofds.info als Quelle zu nennen; nicht unter einer offenen Lizenz und nicht
+  von der MIT-Lizenz dieses Repositorys erfasst. Diese Integration hat nur die
+  Linien und den Betriebszustand übernommen, sie auf 3 Dezimalstellen gerundet
+  und jede innerhalb dieser Rundung vereinfacht, wiederholte Strecken nur
+  einmal ([CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md)).
 * **Die Bilder der Ausfälle** wurden für StrausbergAutomationWorks gezeichnet,
   unter der MIT-Lizenz.
 * **Die Kartenkarte** ist [LiveTrackMapCard](https://github.com/StrausbergAutomationWorks/LiveTrackMapCard),
@@ -663,9 +690,11 @@ Sagen Sie es uns unter
   von nathan-gs, MIT. Ihre Kartenkacheln und deren Nachweise stehen in ihrer
   README.
 
-⚠ **Nur für nicht kommerzielle Nutzung.** Alle drei Datenquellen erlauben nur
-nicht kommerzielle Nutzung. Der Code steht unter MIT, aber die Daten, die er
-zeigt, dürfen nicht kommerziell genutzt werden.
+⚠ **Nur für nicht kommerzielle Nutzung.** Die Ausfallmeldungen, die Kabeldaten
+und die Verbindungen der ITU erlauben nur nicht kommerzielle Nutzung, und die
+OFDS-Strecken sind mit Erlaubnis geteilt, nicht unter einer offenen Lizenz. Der
+Code steht unter MIT, aber die Daten, die er zeigt, dürfen nicht kommerziell
+genutzt werden.
 
 Keine dieser Organisationen hat diese Integration erstellt oder unterstützt.
 Welche Lizenz welchen Teil dieses Repositorys abdeckt:
@@ -675,7 +704,8 @@ Welche Lizenz welchen Teil dieses Repositorys abdeckt:
 
 **Für Entwickler:** Die Entitäten folgen dem gemeinsamen Kartenvertrag von
 Live Track, sodass jedes Modul auf einer Karte erscheint.
-`tools/build_cables.py` baut die Kabeldateien aus Hothams Repository neu. Die
+`tools/build_cables.py` baut die Kabeldateien aus Hothams Repository neu,
+`tools/build_ofds.py` die OFDS-Strecken aus den öffentlichen OFDS-Daten. Die
 Tests laufen mit `python -m unittest discover -s tests`.
 
 ---
@@ -688,7 +718,7 @@ Radar · Radar Outage Center · Seekabel · Unterseekabel · Tiefseekabel ·
 Seekabelkarte · Kabelschaden · Kabelanlandepunkte · TeleGeography · Submarine
 Cable Map · Glasfaser an Land · Glasfaserkarte · Glasfaser-Backbone ·
 Richtfunk · ITU · ITU Broadband Maps · BBmaps · Infrastructure Connectivity
-Map · internet outage · submarine cables · panne internet · câbles
+Map · Open Fibre Data Standard · OFDS · internet outage · submarine cables · panne internet · câbles
 sous-marins · internetstoring · zeekabels · 断网 · 海底光缆 · corte de
 internet · cables submarinos · interruzione internet · cavi sottomarini ·
 відключення інтернету · підводні кабелі · انقطاع الإنترنت · كابلات بحرية ·

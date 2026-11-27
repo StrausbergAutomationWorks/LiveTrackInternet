@@ -244,15 +244,16 @@ class Links:
     keys: tuple[str, ...]
 
     @classmethod
-    def from_gz(cls, gz: bytes) -> "Links":
-        """Reads a file this module wrote (the cache); raises ValueError on anything else."""
+    def from_gz(cls, gz: bytes, styles: dict[str, dict[str, Any]] | None = None) -> "Links":
+        """Reads a file this module wrote (the cache), or the merged file ofds.combine writes (`styles`
+        ofds.ALL_STYLES); raises ValueError on anything else."""
         try:
             doc = json.loads(gzip.decompress(gz))
         except (OSError, EOFError, ValueError) as err:
             raise ValueError("not a links file") from err
         if not isinstance(doc, dict) or not isinstance(doc.get("shapes"), dict) or not isinstance(doc.get("meta"), dict):
             raise ValueError("not a links file")
-        keys = tuple(sorted(k for k in doc["shapes"] if k in STYLES))
+        keys = tuple(sorted(k for k in doc["shapes"] if k in (STYLES if styles is None else styles)))
         if not keys:
             raise ValueError("no known keys")
         return cls(gz=gz, digest=hashlib.sha256(gz).hexdigest()[:12], meta=doc["meta"], keys=keys)
@@ -277,10 +278,11 @@ class Links:
         return v if isinstance(v, str) else None
 
 
-def publisher_attrs(links: Links) -> dict[str, Any]:
+def publisher_attrs(links: Links, styles: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     """The Terrestrial links sensor's attributes (section 7.4). Not clickable: no `info`."""
+    table = STYLES if styles is None else styles
     out: dict[str, Any] = {"shapes_url": links.url, "zones": {k: k for k in links.keys},
-                           "styles": {k: STYLES[k] for k in links.keys}, "layer_default": LAYER_DEFAULT_OFF,
+                           "styles": {k: table[k] for k in links.keys}, "layer_default": LAYER_DEFAULT_OFF,
                            "shape_order": SHAPE_ORDER}
     if links.number_matched is not None:
         out["links_total"] = links.number_matched

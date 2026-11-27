@@ -4,8 +4,9 @@
 
 **为 Home Assistant 提供互联网中断、海底光缆和光纤链路，全部在一张地图上。**
 Live Track Internet 把 Cloudflare Radar 在世界各地记录的互联网中断连同原因放到
-你的 Home Assistant 地图上。它还会画出每一条海底光缆及其登陆点，以及国际电联
-（ITU）记录的城镇之间的光纤和微波链路。当某次中断提到一条光缆时，这条光缆会
+你的 Home Assistant 地图上。它还会画出每一条海底光缆及其登陆点、国际电联
+（ITU）记录的城镇之间的光纤和微波链路，以及开放光纤数据标准（Open Fibre Data
+Standard）公开数据中 36 个网络的光纤线路。当某次中断提到一条光缆时，这条光缆会
 画成红色。
 
 > **Live Track Internet 是 Live Track 的一个模块**。Live Track 是一组 Home
@@ -18,10 +19,11 @@ Live Track Internet 把 Cloudflare Radar 在世界各地记录的互联网中断
 > 中心）。缺少什么吗？[提出建议](#帮助它成长)，或者自己添加：我们会帮助你
 > 完成。
 
-**状态：0.3.4，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
+**状态：0.4.0，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
 
 StrausbergAutomationWorks 的原创作品。与 Cloudflare、Tristan Hotham、
-TeleGeography、国际电信联盟（ITU）以及任何光缆所有者或网络运营商均无关联，
+TeleGeography、国际电信联盟（ITU）、互联网协会（Internet Society）、Open Telecoms
+Data 项目以及任何光缆所有者或网络运营商均无关联，
 也未获其认可。
 
 > ⚠ **这不是对你自己网络连接的监测。** 这些中断是 Cloudflare 的工作人员撰写
@@ -63,7 +65,7 @@ TeleGeography、国际电信联盟（ITU）以及任何光缆所有者或网络�
 |---|---|---|
 | **全部电缆**：每一条海底光缆，608 条在用、105 条计划中，画成细线；点击可查看名称、所有者、长度和登陆国家 | 全世界 | Tristan Hotham 根据 TeleGeography 光缆数据整理的数据集，随集成一起提供 |
 | **登陆点**：光缆上岸的 1,928 个地点，画成小点 | 全世界 | 同上 |
-| **陆地链路**：陆地上城镇之间的光纤和微波链路，从一个节点到下一个节点画成直线 | 国际电联收集到这些数据的国家（[哪些地区](#适用地区)） | ITU Broadband Maps（BBmaps），由你的 Home Assistant 每周获取一次 |
+| **陆地链路**：陆地上城镇之间的光纤和微波链路，从一个节点到下一个节点画成直线，以及沿大致走向画出的光纤线路 | 国际电联收集到这些数据的国家，以及 31 个国家的 36 个网络（[哪些地区](#适用地区)） | ITU Broadband Maps（BBmaps），由你的 Home Assistant 每周获取一次；开放光纤数据标准（OFDS）的公开数据，随集成一起提供 |
 
 ### 用你自己的免费密钥或账户启用
 
@@ -89,9 +91,11 @@ TeleGeography、国际电信联盟（ITU）以及任何光缆所有者或网络�
 | **大洋洲** | 约 1,400 条陆地链路 | ITU Broadband Maps | 无 |
 | **俄罗斯、北亚和东亚** | 约 1,500 条陆地链路 | ITU Broadband Maps | 无 |
 | **南亚和东南亚** | 约 9,500 条陆地链路 | ITU Broadband Maps | 无 |
+| **六大洲的 31 个国家** | 36 个网络的光纤线路，共约 3,100 条 | OFDS 公开数据 | 无 |
 
 链路数量于 2026 年 11 月 25 日测得，是粗略数字：每条链路按其第一个端点计数。
-国际电联总共发布约 40,000 条链路。
+国际电联总共发布约 40,000 条链路。OFDS 线路于 2026 年 11 月 27 日计数；每个网络都
+列在 [CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md) 中。
 
 ⚠ **陆地链路的覆盖不均匀。** 国际电联显示的是运营商和监管机构提供给它的数据。
 有些国家画得很详细（印度、巴西、欧洲大部分地区）；另一些国家链路很少，或者
@@ -177,7 +181,8 @@ Live Track 是一组 Home Assistant 集成，每种移动的东西对应一个�
    （[如何获取](#解锁更多功能的免费密钥)）。留空则只显示光缆和链路；以后可以
    再添加令牌。
 4. **来自国际电联的陆地链路**：保持勾选。如果你不希望 Home Assistant 每周
-   从国际电联获取一次链路（约 1 MB），就取消勾选。
+   从国际电联获取一次链路（约 1 MB），就取消勾选。取消勾选会移除整个陆地链路
+   图层，OFDS 线路也一并移除。
 5. 选择 **提交**。
 
 就这样。有令牌时条目名为 **Cloudflare Radar**，没有令牌时名为
@@ -186,7 +191,8 @@ Live Track 是一组 Home Assistant 集成，每种移动的东西对应一个�
 
 * 光缆和登陆点图层会立即出现。
 * 有令牌时，正在发生的中断会在一分钟内出现。
-* 陆地链路会在设置后几分钟出现，也就是第一次从国际电联获取完成之后。
+* 在陆地链路图层中，OFDS 线路立即就有；国际电联的链路会在设置后几分钟出现，
+  也就是第一次从国际电联获取完成之后。
 
 每个图层一开始都是关闭的。在地图的图层控件中勾选它就能看到
 （[把地图放到仪表盘上](#把地图放到仪表盘上)）。
@@ -393,9 +399,14 @@ Tristan Hotham 2026 年根据 TeleGeography 光缆数据整理的数据集中的
 微波链路，数据来自运营商和监管机构。每条链路都按国际电联发布的样子画出：从一个
 节点到下一个节点的直线，而不是光缆在地面上的实际走向。
 
+旁边是开放光纤数据标准公开数据（OFDS，<https://ofds.info>）中 31 个国家 36 个
+网络的光纤线路。OFDS 项目根据运营商、监管机构或报告公开的地图把每个网络数字化。
+这些线条沿着地面上的走向，但只是大致走向：该项目说明，接入点的位置可能是近似的，
+接入点之间的路线往往只是示意，有几个网络是按驾车路线推测的。
+
 | 线条 | 含义 |
 |---|---|
-| 梅紫色 | 光纤，运行中 |
+| 梅紫色 | 光纤，运行中（两个来源都有） |
 | 带黑边的黄色 | 微波，运行中 |
 | 橙色 | 计划中、拟建或在建（微波带黑边） |
 | 灰色 | 未注明状态（微波带黑边） |
@@ -404,10 +415,11 @@ Tristan Hotham 2026 年根据 TeleGeography 光缆数据整理的数据集中的
 才能把它们和光纤区分开。
 
 ⚠ 国际电联没有记录链路的运营商、名称、容量或日期，所以链路不能点击，也不会和
-任何中断关联。
+任何中断关联。OFDS 线路的画法相同：不能点击，也不和任何中断关联。
 
-你的 Home Assistant 每周在它自己的某一天、某一小时从国际电联获取一次整个图层，
-并保存下来。如果某次获取失败或不完整，就继续使用上一份完好的副本，不管它有多旧。
+你的 Home Assistant 每周在它自己的某一天、某一小时从国际电联获取一次链路，并保存
+下来。如果某次获取失败或不完整，就继续使用上一份完好的副本，不管它有多旧。OFDS
+线路随集成一起提供，只会随新版本而改变。
 
 ---
 
@@ -442,7 +454,7 @@ Tristan Hotham 2026 年根据 TeleGeography 光缆数据整理的数据集中的
 
 **关于你的位置。** 不会发送。你家的位置只在你的 Home Assistant 内部用来计算
 每个标记的距离。Cloudflare 收到的是你的令牌和请求的时间范围；国际电联收到的是
-对其链路的请求。光缆数据随集成一起提供，不需要下载。每个服务都能看到你的
+对其链路的请求。光缆数据和 OFDS 线路随集成一起提供，不需要下载。每个服务都能看到你的
 网络地址，就像任何网站一样。
 
 **数据量。** 大小于 2026 年 11 月 25 日测得，表中另有注明的除外。
@@ -452,7 +464,7 @@ Tristan Hotham 2026 年根据 TeleGeography 光缆数据整理的数据集中的
 | Cloudflare Radar，中断 | 每 15 分钟一次请求，使用你的令牌：过去 24 小时的记录 | 传输 447 字节（一条记录） | 令牌被拒绝时停止请求，并请你提供新令牌。HTTP 429：按 Cloudflare 要求的时间等待，或等 15 分钟，加倍直至 2 小时。其他错误：在 15、30 和 60 分钟后重试，之后每 2 小时一次。上一次完好的回答保留 2 小时；之后标记消失 |
 | Cloudflare Radar，地点 | 各国中心点每天一次；某个地区的点在记录第一次提到它时获取，之后保留 | 国家列表：36,905 字节（2026 年 11 月 23 日） | 继续使用你已有的副本 |
 | ITU Broadband Maps | 每周一次获取整个图层，分 9 次请求，间隔 3 秒，共约 36 秒 | 传输约 0.9 MB（每 5,000 条链路 111,537 字节） | HTTP 429：按国际电联要求的时间等待，或等一小时，加倍直至一天。其他错误：第二天重试。上一份完好的副本保留 |
-| 你的浏览器 | 来自你的 Home Assistant，而不是互联网：勾选 **全部电缆** 时获取光缆文件，勾选 **登陆点** 时获取登陆点，勾选 **陆地链路** 时获取链路文件 | 光缆 113,323 字节；登陆点 38,160 字节；链路 296,105 字节 | |
+| 你的浏览器 | 来自你的 Home Assistant，而不是互联网：勾选 **全部电缆** 时获取光缆文件，勾选 **登陆点** 时获取登陆点，勾选 **陆地链路** 时获取链路文件 | 光缆 113,323 字节；登陆点 38,160 字节；链路 480,561 字节（国际电联的链路和 OFDS 线路，2026 年 11 月 27 日） | |
 
 取消勾选 **来自国际电联的陆地链路**（**重新配置**）即可停止每周获取。删除条目
 即可停止全部。
@@ -551,13 +563,19 @@ Deutsch、Español、Français、Italiano、Nederlands、简体中文、Укра
   并注明来源。本仓库不附带任何国际电联的数据：每个安装都为自己的用户获取链路。
   本集成按国际电联发布的样子绘制，四舍五入到小数点后 3 位（约 110 米），同一
   类型的重复链路只画一次。
+* **陆地光纤线路**：开放光纤数据标准的公开数据，<https://ofds.info>，来自 Open
+  Telecoms Data 项目的仓库 <https://github.com/Open-Telecoms-Data/OFDS-public-data>。
+  经 Steve Song（互联网协会）许可重新发布，他请求注明 ofds.info 为来源；不采用
+  开放许可，也不受本仓库 MIT 许可覆盖。本集成只保留线条和是否运行中，四舍五入到
+  小数点后 3 位，并在这一精度内简化每条线，重复的线路只画一次（[CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md)）。
 * **中断图片** 是为 StrausbergAutomationWorks 绘制的，采用 MIT 许可。
 * **地图卡片** 是 [LiveTrackMapCard](https://github.com/StrausbergAutomationWorks/LiveTrackMapCard)，
   MIT，是 nathan-gs 的 [ha-map-card](https://github.com/nathan-gs/ha-map-card)
   （MIT）的副本。其地图瓦片及署名见它的 README。
 
-⚠ **仅限非商业用途。** 三个数据源都只允许非商业使用。代码采用 MIT 许可，但它
-显示的数据不得用于商业用途。
+⚠ **仅限非商业用途。** 中断记录、光缆数据和国际电联的链路只允许非商业使用，OFDS
+线路是经许可共享的，并非开放许可。代码采用 MIT 许可，但它显示的数据不得用于
+商业用途。
 
 上述机构均未制作或认可本集成。哪个许可覆盖本仓库的哪一部分：
 [ATTRIBUTION.md](ATTRIBUTION.md)。
@@ -565,7 +583,8 @@ Deutsch、Español、Français、Italiano、Nederlands、简体中文、Укра
 **代码**：MIT，见 [LICENSE](LICENSE)。
 
 **面向开发者：** 实体遵循 Live Track 共享的地图约定，因此每个模块都显示在同一张
-地图上。`tools/build_cables.py` 从 Hotham 的仓库重新生成光缆文件。测试用
+地图上。`tools/build_cables.py` 从 Hotham 的仓库重新生成光缆文件，
+`tools/build_ofds.py` 从 OFDS 公开数据重新生成 OFDS 线路。测试用
 `python -m unittest discover -s tests` 运行。
 
 ---
@@ -576,7 +595,8 @@ Home Assistant 互联网中断 · 断网 · 断网地图 · 互联网封锁 · �
 运营商故障 · Cloudflare Radar · Radar Outage Center · 海底光缆 · 海底电缆 ·
 海缆地图 · 光缆切断 · 光缆登陆点 · TeleGeography · Submarine Cable Map ·
 陆地光纤 · 光纤地图 · 光纤骨干网 · 微波链路 · 国际电联 · ITU · ITU Broadband
-Maps · BBmaps · Infrastructure Connectivity Map · internet outage · submarine
+Maps · BBmaps · Infrastructure Connectivity Map · Open Fibre Data Standard ·
+OFDS · internet outage · submarine
 cables · Internetausfall · Seekabel · panne internet · câbles sous-marins ·
 internetstoring · zeekabels · corte de internet · cables submarinos ·
 interruzione internet · cavi sottomarini · відключення інтернету · підводні

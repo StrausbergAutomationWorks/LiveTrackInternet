@@ -6,9 +6,10 @@
 Assistant, su un'unica mappa.** Live Track Internet porta sulla tua mappa di
 Home Assistant le interruzioni di internet che Cloudflare Radar registra in
 qualsiasi parte del mondo, con la loro causa. Disegna anche ogni cavo
-sottomarino con i suoi punti di approdo, e i collegamenti in fibra e a
-microonde tra le località che l'UIT registra. Quando un'interruzione nomina un
-cavo, quel cavo viene disegnato in rosso.
+sottomarino con i suoi punti di approdo, i collegamenti in fibra e a microonde
+tra le località che l'UIT registra, e i tracciati in fibra di 36 reti dai dati
+pubblici dell'Open Fibre Data Standard. Quando un'interruzione nomina un cavo,
+quel cavo viene disegnato in rosso.
 
 > **Live Track Internet è un modulo di Live Track**, una famiglia di
 > integrazioni di Home Assistant che disegnano tutto ciò che si muove, e il
@@ -23,12 +24,13 @@ cavo, quel cavo viene disegnato in rosso.
 > [Suggeriscilo](#aiutaci-a-farlo-crescere), o aggiungilo tu: ti aiuteremo a
 > farlo.
 
-**Stato: 0.3.4, pubblicato.** Nel catalogo del Marketplace ([installalo più
+**Stato: 0.4.0, pubblicato.** Nel catalogo del Marketplace ([installalo più
 sotto](#installazione-passo-dopo-passo)).
 
 Opera originale di StrausbergAutomationWorks. Non affiliato con, né approvato
 da, Cloudflare, Tristan Hotham, TeleGeography, l'Unione internazionale delle
-telecomunicazioni (UIT), o qualsiasi proprietario di cavi od operatore di rete.
+telecomunicazioni (UIT), l'Internet Society, il progetto Open Telecoms Data, o
+qualsiasi proprietario di cavi od operatore di rete.
 
 > ⚠ **Non sorveglia la tua connessione a internet.** Le interruzioni sono
 > schede scritte da persone di Cloudflare, spesso ore dopo l'inizio di
@@ -71,7 +73,7 @@ della mappa. Tutti partono **spenti**: spunta una casella per mostrarlo.
 |---|---|---|
 | **Tutti i cavi**: ogni cavo sottomarino, 608 in servizio e 105 previsti, come linee sottili; clicca su uno per nome, proprietari, lunghezza e paesi di approdo | tutto il mondo | il dataset di Tristan Hotham con i dati dei cavi di TeleGeography, fornito con l'integrazione |
 | **Punti di approdo**: i 1.928 luoghi in cui i cavi arrivano a terra, come piccoli punti | tutto il mondo | lo stesso |
-| **Collegamenti terrestri**: collegamenti in fibra e a microonde tra località sulla terraferma, disegnati in linea retta da un nodo al successivo | i paesi in cui l'UIT li ha raccolti ([dove](#dove-funziona)) | ITU Broadband Maps (BBmaps), scaricati dal tuo Home Assistant una volta alla settimana |
+| **Collegamenti terrestri**: collegamenti in fibra e a microonde tra località sulla terraferma, disegnati in linea retta da un nodo al successivo, e tracciati in fibra disegnati lungo il loro percorso approssimativo | i paesi in cui l'UIT li ha raccolti, e 36 reti in 31 paesi ([dove](#dove-funziona)) | ITU Broadband Maps (BBmaps), scaricati dal tuo Home Assistant una volta alla settimana; i dati pubblici dell'Open Fibre Data Standard (OFDS), forniti con l'integrazione |
 
 ### Attivato dalla tua chiave o dal tuo account gratuito
 
@@ -97,10 +99,12 @@ Si ottiene in pochi minuti: [passo dopo passo più sotto](#chiavi-gratuite-che-a
 | **Oceania** | circa 1.400 collegamenti terrestri | ITU Broadband Maps | niente |
 | **Russia, Asia settentrionale e orientale** | circa 1.500 collegamenti terrestri | ITU Broadband Maps | niente |
 | **Asia meridionale e sud-orientale** | circa 9.500 collegamenti terrestri | ITU Broadband Maps | niente |
+| **31 paesi in sei continenti** | i tracciati in fibra di 36 reti, circa 3.100 in tutto | dati pubblici dell'OFDS | niente |
 
 I numeri dei collegamenti sono stati misurati il 25 novembre 2026 e sono
 approssimativi: ogni collegamento è contato dal suo primo estremo. L'UIT
-pubblica in tutto circa 40.000 collegamenti.
+pubblica in tutto circa 40.000 collegamenti. I tracciati dell'OFDS sono stati
+contati il 27 novembre 2026; ogni rete è elencata in [CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md).
 
 ⚠ **La copertura dei collegamenti terrestri è disomogenea.** L'UIT mostra ciò
 che operatori e autorità di regolamentazione le hanno fornito. Alcuni paesi sono
@@ -198,7 +202,8 @@ e riavvia.
    un token in seguito.
 4. **Collegamenti terrestri dall'UIT**: lascialo spuntato. Togli la spunta se
    non vuoi che il tuo Home Assistant scarichi i collegamenti dall'UIT una
-   volta alla settimana (circa 1 MB).
+   volta alla settimana (circa 1 MB). Togliere la spunta rimuove tutto il
+   livello Collegamenti terrestri, compresi i tracciati dell'OFDS.
 5. Scegli **Invia**.
 
 È tutto. La voce si chiama **Cloudflare Radar** con un token, oppure
@@ -207,7 +212,8 @@ interruzione due volte, quindi viene rifiutata.
 
 * I livelli dei cavi e dei punti di approdo ci sono subito.
 * Con un token, le interruzioni in corso compaiono entro un minuto.
-* I collegamenti terrestri compaiono qualche minuto dopo la configurazione,
+* Nel livello dei collegamenti terrestri, i tracciati dell'OFDS ci sono subito;
+  i collegamenti dell'UIT compaiono qualche minuto dopo la configurazione,
   quando il primo scaricamento dall'UIT è finito.
 
 Ogni livello parte spento. Spuntalo nel controllo dei livelli della mappa per
@@ -459,9 +465,17 @@ autorità di regolamentazione. Ogni collegamento è disegnato come l'UIT lo
 pubblica: una linea retta da un nodo al successivo, non il percorso che il cavo
 segue sul terreno.
 
+Accanto, i tracciati in fibra di 36 reti in 31 paesi dai dati pubblici
+dell'Open Fibre Data Standard (OFDS, <https://ofds.info>). Il progetto OFDS ha
+digitalizzato ogni rete da una mappa resa pubblica dal suo operatore, da
+un'autorità di regolamentazione o da un rapporto. Queste linee seguono un
+percorso sul terreno, ma approssimativo: secondo il progetto, i punti di
+presenza possono essere approssimativi e i percorsi tra di essi sono spesso
+indicativi, in diverse reti ricavati da itinerari stradali.
+
 | Linea | Cos'è |
 |---|---|
-| prugna | fibra, in servizio |
+| prugna | fibra, in servizio (da entrambe le fonti) |
 | giallo con bordo nero | microonde, in servizio |
 | arancione | previsto, proposto o in costruzione (quelli a microonde con bordo nero) |
 | grigio | senza stato indicato (quelli a microonde con bordo nero) |
@@ -472,11 +486,14 @@ fibra.
 
 ⚠ L'UIT non registra operatore, nome, capacità né data di un collegamento,
 quindi un collegamento non è cliccabile, e nessuna interruzione gli viene
-associata.
+associata. I tracciati dell'OFDS sono disegnati allo stesso modo: non
+cliccabili e non associati ad alcuna interruzione.
 
-Il tuo Home Assistant scarica tutto il livello dall'UIT una volta alla
-settimana, nel suo giorno e alla sua ora, e lo conserva. Se uno scaricamento
+Il tuo Home Assistant scarica i collegamenti dell'UIT una volta alla
+settimana, nel suo giorno e alla sua ora, e li conserva. Se uno scaricamento
 non riesce o arriva incompleto, resta l'ultima copia buona, per quanto vecchia.
+I tracciati dell'OFDS sono forniti con l'integrazione e cambiano solo con una
+nuova versione.
 
 ---
 
@@ -514,8 +531,8 @@ database non cresce con essi.
 **Sulla tua posizione.** Niente. La posizione di casa tua viene usata solo
 dentro il tuo Home Assistant, per calcolare la distanza di ogni indicatore.
 Cloudflare riceve il tuo token e l'intervallo di tempo della richiesta; l'UIT
-riceve la richiesta dei suoi collegamenti. I dati dei cavi sono forniti con
-l'integrazione e non vengono scaricati. Ogni servizio vede il tuo indirizzo
+riceve la richiesta dei suoi collegamenti. I dati dei cavi e i tracciati
+dell'OFDS sono forniti con l'integrazione e non vengono scaricati. Ogni servizio vede il tuo indirizzo
 internet, come qualsiasi sito web.
 
 **Quanto.** Dimensioni misurate il 25 novembre 2026, salvo diversa indicazione
@@ -526,7 +543,7 @@ nella tabella.
 | Cloudflare Radar, interruzioni | una richiesta ogni 15 minuti, con il tuo token: le schede delle ultime 24 ore | 447 byte trasferiti (una scheda) | un token rifiutato ferma le richieste e te ne chiede uno nuovo. HTTP 429: aspetta quanto chiede Cloudflare, o 15 minuti, raddoppiando fino a 2 ore. Altri errori: nuovo tentativo dopo 15, 30 e 60 minuti, poi ogni 2 ore. L'ultima risposta buona viene tenuta 2 ore; poi gli indicatori spariscono |
 | Cloudflare Radar, luoghi | i punti centrali dei paesi una volta al giorno; il punto di una regione la prima volta che una scheda la nomina, poi conservato | l'elenco dei paesi: 36.905 byte (23 novembre 2026) | resta in uso la copia che hai |
 | ITU Broadband Maps | tutto il livello una volta alla settimana, in 9 richieste a 3 secondi di distanza, circa 36 secondi in tutto | circa 0,9 MB trasferiti (111.537 byte per ogni 5.000 collegamenti) | HTTP 429: aspetta quanto chiede l'UIT, o un'ora, raddoppiando fino a un giorno. Altri errori: nuovo tentativo il giorno dopo. Resta l'ultima copia buona |
-| Il tuo browser | dal tuo Home Assistant, non da internet: il file dei cavi quando **Tutti i cavi** è spuntato, i punti di approdo quando **Punti di approdo** è spuntato, e il file dei collegamenti quando **Collegamenti terrestri** è spuntato | cavi 113.323 byte; punti di approdo 38.160 byte; collegamenti 296.105 byte | |
+| Il tuo browser | dal tuo Home Assistant, non da internet: il file dei cavi quando **Tutti i cavi** è spuntato, i punti di approdo quando **Punti di approdo** è spuntato, e il file dei collegamenti quando **Collegamenti terrestri** è spuntato | cavi 113.323 byte; punti di approdo 38.160 byte; collegamenti 480.561 byte (i collegamenti dell'UIT e i tracciati dell'OFDS, 27 novembre 2026) | |
 
 Togli la spunta a **Collegamenti terrestri dall'UIT** (**Riconfigura**) per
 fermare lo scaricamento settimanale. Elimina la voce per fermare tutto.
@@ -640,6 +657,15 @@ su <https://github.com/StrausbergAutomationWorks/LiveTrackInternet/issues>, o
   collegamenti per il proprio utente. Questa integrazione li disegna come
   l'UIT li pubblica, arrotondati a 3 decimali (circa 110 m), con i
   collegamenti ripetuti dello stesso tipo disegnati una sola volta.
+* **Tracciati in fibra terrestri**: i dati pubblici dell'Open Fibre Data
+  Standard, <https://ofds.info>, dal repository del progetto Open Telecoms Data
+  <https://github.com/Open-Telecoms-Data/OFDS-public-data>. Ripubblicati con il
+  permesso di Steve Song (Internet Society), che ha chiesto di citare ofds.info
+  come fonte; non sotto una licenza aperta e non coperti dalla licenza MIT di
+  questo repository. Questa integrazione ha tenuto solo le linee e lo stato di
+  servizio, le ha arrotondate a 3 decimali e ha semplificato ciascuna entro
+  quell'arrotondamento, con i tracciati ripetuti disegnati una sola volta
+  ([CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md)).
 * **Le immagini delle interruzioni** sono state disegnate per
   StrausbergAutomationWorks, con licenza MIT.
 * **La scheda mappa** è [LiveTrackMapCard](https://github.com/StrausbergAutomationWorks/LiveTrackMapCard),
@@ -647,9 +673,11 @@ su <https://github.com/StrausbergAutomationWorks/LiveTrackInternet/issues>, o
   nathan-gs, MIT. Le sue tessere di mappa e i loro riconoscimenti sono nel suo
   README.
 
-⚠ **Solo per uso non commerciale.** Tutte e tre le fonti di dati consentono
-solo l'uso non commerciale. Il codice è MIT, ma i dati che mostra non possono
-essere usati a fini commerciali.
+⚠ **Solo per uso non commerciale.** I registri delle interruzioni, i dati dei
+cavi e i collegamenti dell'UIT consentono solo l'uso non commerciale, e i
+tracciati dell'OFDS sono condivisi su permesso, non sotto una licenza aperta.
+Il codice è MIT, ma i dati che mostra non possono essere usati a fini
+commerciali.
 
 Nessuna di queste organizzazioni ha creato o approvato questa integrazione.
 Quale licenza copre quale parte di questo repository:
@@ -659,7 +687,8 @@ Quale licenza copre quale parte di questo repository:
 
 **Per gli sviluppatori:** le entità seguono il contratto di mappa condiviso di
 Live Track, così ogni modulo compare su un'unica mappa.
-`tools/build_cables.py` ricostruisce i file dei cavi dal repository di Hotham.
+`tools/build_cables.py` ricostruisce i file dei cavi dal repository di Hotham,
+e `tools/build_ofds.py` i tracciati dell'OFDS dai suoi dati pubblici.
 I test si eseguono con `python -m unittest discover -s tests`.
 
 ---
@@ -672,7 +701,8 @@ del provider · Cloudflare Radar · Radar Outage Center · cavi sottomarini ·
 cavo sottomarino · mappa dei cavi sottomarini · cavo tagliato · punti di
 approdo · TeleGeography · Submarine Cable Map · fibra terrestre · mappa della
 fibra ottica · dorsale in fibra · ponti radio a microonde · UIT · ITU
-Broadband Maps · BBmaps · Infrastructure Connectivity Map · internet outage ·
+Broadband Maps · BBmaps · Infrastructure Connectivity Map · Open Fibre Data
+Standard · OFDS · internet outage ·
 submarine cables · Internetausfall · Seekabel · panne internet · câbles
 sous-marins · internetstoring · zeekabels · 断网 · 海底光缆 · corte de
 internet · cables submarinos · відключення інтернету · підводні кабелі ·

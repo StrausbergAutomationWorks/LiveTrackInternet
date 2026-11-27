@@ -8,9 +8,11 @@ Internet outages, submarine cables and terrestrial links on the shared Live Trac
   in cables/ with its licence and credit. All cables and landing points always; cables named in an open outage
   ("cables in trouble") only with a token.
 * Terrestrial links: ITU Broadband Maps' fibre and microwave links, fetched by this install once a week (terrestrial.py,
-  itu.py) unless the setup option is off; served without sign-in at the file's digest (views.py, D12).
+  itu.py), and fibre routes from the Open Fibre Data Standard's public data, shipped in ofds/ (ofds.py), in one layer
+  unless the setup option is off; served without sign-in at the merged file's digest (views.py, D12).
 
-Original work, not affiliated with Cloudflare, Tristan Hotham, TeleGeography or ITU.
+Original work, not affiliated with Cloudflare, Tristan Hotham, TeleGeography, ITU, the Internet Society or the Open
+Telecoms Data project.
 
 The cause pictures (icons/) and the cable shape file (cables/web/) are served at paths that change when they do, so a
 browser caches them for a month and fetches new ones only after an update. ! Only cables/web/cables.json.gz ships: a
@@ -30,7 +32,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
-from . import cables
+from . import cables, ofds
 from .const import CONF_API_TOKEN, CONF_ITU_LINKS, DEFAULT_ITU_LINKS, DOMAIN, ICONS_DIR, LINKS_FETCHER
 from .coordinator import OutageCoordinator
 from .shared_map_card import async_offer_map_card, async_withdraw_map_card
@@ -104,7 +106,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     data[entry.entry_id] = coordinator
     # After the refresh that may raise, so a refused token never leaves a fetcher's timer running.
     if itu_links_on(entry):
-        fetcher = LinksFetcher(hass, entry.entry_id)
+        fetcher = LinksFetcher(hass, entry.entry_id, str(HERE / ofds.OFDS_DIR / ofds.SHAPES_FILE))
         await fetcher.async_start()     # reads the last good file; the fetch itself runs later, in the background
         data[LINKS_FETCHER] = fetcher
     else:

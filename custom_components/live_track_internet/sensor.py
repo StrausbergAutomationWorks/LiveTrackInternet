@@ -19,7 +19,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from . import cables, itu
+from . import cables, itu, ofds
 from .const import ATTRIBUTION, DOMAIN, LINKS_FETCHER, VERSION
 from .coordinator import OutageCoordinator
 from .terrestrial import LinksFetcher
@@ -182,14 +182,14 @@ class CablesInTrouble(CoordinatorEntity[OutageCoordinator], SensorEntity):
 
 
 class TerrestrialLinks(SensorEntity):
-    """ITU's terrestrial links as lines from the file this install builds weekly (SSOT 7.4; D12), off until ticked,
-    not clickable. Unavailable until the first good fetch; after that the last good file stays, however old."""
+    """ITU's terrestrial links, from the file this install builds weekly, and the OFDS fibre routes shipped with the
+    integration, as lines from one merged file (SSOT 7.4; D12; ofds.py), off until ticked, not clickable. Available
+    once either is there (the OFDS routes at start); ITU's last good file stays, however old."""
 
     _attr_has_entity_name = True
     _attr_translation_key = "terrestrial_links"
     _attr_should_poll = False
     _attr_state_class = SensorStateClass.MEASUREMENT
-    _attr_attribution = itu.ATTRIBUTION
     _attr_icon = "mdi:vector-polyline"
     # D12: zones and styles unrecorded (A7); the rest changes at most weekly and adds nothing to the history.
     _unrecorded_attributes = frozenset({"shapes_url", "zones", "styles", "shape_order", "layer_default",
@@ -209,9 +209,15 @@ class TerrestrialLinks(SensorEntity):
         return self._fetcher.links is not None
 
     @property
+    def attribution(self) -> str:
+        links = self._fetcher.links
+        return ofds.attribution(ofds.has_itu(links), ofds.has_ofds(links)) if links else itu.ATTRIBUTION
+
+    @property
     def native_value(self) -> int | None:
         return self._fetcher.links.links_drawn if self._fetcher.links else None
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return itu.publisher_attrs(self._fetcher.links) if self._fetcher.links else {}
+        links = self._fetcher.links
+        return itu.publisher_attrs(links, ofds.ALL_STYLES) if links else {}

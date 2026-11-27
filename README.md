@@ -5,9 +5,10 @@
 **Internet outages, submarine cables and fibre links for Home Assistant, on one
 map.** Live Track Internet puts the internet outages that Cloudflare Radar
 records anywhere in the world on your Home Assistant map, with their cause. It
-also draws every submarine cable and its landing points, and the fibre and
-microwave links between towns that the ITU records. When an outage names a
-cable, that cable is drawn in red.
+also draws every submarine cable and its landing points, the fibre and
+microwave links between towns that the ITU records, and the fibre routes of
+36 networks from the Open Fibre Data Standard's public data. When an outage
+names a cable, that cable is drawn in red.
 
 > **Live Track Internet is one module of Live Track**, a family of Home
 > Assistant integrations that draw everything that moves, and the weather it
@@ -20,12 +21,13 @@ cable, that cable is drawn in red.
 > (internet exchanges and data centres are planned). Is something missing?
 > [Suggest it](#help-it-grow), or add it yourself: we will help you do it.
 
-**Status: 0.3.4, released.** In the Marketplace's catalog ([install it
+**Status: 0.4.0, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
 by, Cloudflare, Tristan Hotham, TeleGeography, the International
-Telecommunication Union (ITU), or any cable owner or network operator.
+Telecommunication Union (ITU), the Internet Society, the Open Telecoms Data
+project, or any cable owner or network operator.
 
 > ⚠ **Not a monitor of your own internet connection.** The outages are records
 > that people at Cloudflare write, often hours after an outage begins, and
@@ -67,7 +69,7 @@ them start **off**: tick a box to show it.
 |---|---|---|
 | **All cables**: every submarine cable, 608 in service and 105 planned, as thin lines; click one for its name, owners, length and landing countries | the whole world | Tristan Hotham's dataset of TeleGeography's cable data, shipped with the integration |
 | **Landing points**: the 1,928 places where cables come ashore, as small dots | the whole world | the same |
-| **Terrestrial links**: fibre and microwave links between towns on land, drawn straight from one node to the next | the countries where the ITU has collected them ([where](#where-it-works)) | ITU Broadband Maps (BBmaps), fetched by your Home Assistant once a week |
+| **Terrestrial links**: fibre and microwave links between towns on land, drawn straight from one node to the next, and fibre routes drawn along their approximate path | the countries where the ITU has collected them, and 36 networks in 31 countries ([where](#where-it-works)) | ITU Broadband Maps (BBmaps), fetched by your Home Assistant once a week; the Open Fibre Data Standard's public data (OFDS), shipped with the integration |
 
 ### Switched on by your own free key or account
 
@@ -93,9 +95,12 @@ It takes a few minutes to get: [step by step below](#free-keys-that-switch-on-mo
 | **Oceania** | about 1,400 terrestrial links | ITU Broadband Maps | nothing |
 | **Russia, North and East Asia** | about 1,500 terrestrial links | ITU Broadband Maps | nothing |
 | **South and South-East Asia** | about 9,500 terrestrial links | ITU Broadband Maps | nothing |
+| **31 countries on six continents** | the fibre routes of 36 networks, about 3,100 in all | OFDS public data | nothing |
 
 The link counts were measured on 25 November 2026 and are rough: each link is
-counted by its first end. ITU publishes about 40,000 links in all.
+counted by its first end. ITU publishes about 40,000 links in all. The OFDS
+routes were counted on 27 November 2026; every network is listed in
+[CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md).
 
 ⚠ **Coverage of terrestrial links is uneven.** The ITU shows what operators and
 regulators have given it. Some countries are drawn in detail (India, Brazil,
@@ -189,7 +194,8 @@ To update by hand, replace the folder with the new release's and restart.
    empty to show the cables and links only; you can add a token later.
 4. **Terrestrial links from ITU**: keep it ticked. Untick it if you do not want
    your Home Assistant to fetch the links from the ITU once a week (about
-   1 MB).
+   1 MB). Unticking it removes the whole Terrestrial links layer, the OFDS
+   routes with it.
 5. Choose **Submit**.
 
 That is all. The entry is titled **Cloudflare Radar** with a token, or
@@ -198,8 +204,9 @@ draw every outage twice, so it is refused.
 
 * The cable and landing-point layers are there at once.
 * With a token, open outages appear within a minute.
-* The terrestrial links appear a few minutes after setup, when the first
-  fetch from the ITU has finished.
+* In the terrestrial links layer, the OFDS routes are there at once; the
+  ITU's links appear a few minutes after setup, when the first fetch from the
+  ITU has finished.
 
 Every layer starts off. Tick it in the map's layer control to see it
 ([Put the map on a dashboard](#put-the-map-on-a-dashboard)).
@@ -435,9 +442,17 @@ The fibre and microwave links on land that the ITU's Broadband Maps
 link is drawn as ITU publishes it: a straight line from one node to the next,
 not the route the cable takes on the ground.
 
+Beside them, the fibre routes of 36 networks in 31 countries from the Open
+Fibre Data Standard's public data (OFDS, <https://ofds.info>). The OFDS project
+digitised each network from a map that its operator, a regulator or a report
+made public. These lines follow a route on the ground, but an approximate one:
+the project says the points of presence may be approximate and the routes
+between them are often notional, in several networks guessed from driving
+directions.
+
 | Line | What it is |
 |---|---|
-| plum | fibre, in operation |
+| plum | fibre, in operation (from either source) |
 | yellow with a black edge | microwave, in operation |
 | orange | planned, proposed or under construction (microwave ones with a black edge) |
 | grey | no status given (microwave ones with a black edge) |
@@ -446,11 +461,13 @@ not the route the cable takes on the ground.
 rather than yellow; the black edge is what tells them apart from fibre.
 
 ⚠ The ITU records no operator, name, capacity or date for a link, so a link is
-not clickable, and no outage is tied to one.
+not clickable, and no outage is tied to one. The OFDS routes are drawn the
+same way: not clickable, and not tied to an outage.
 
-Your Home Assistant fetches the whole layer from the ITU once a week, on its
-own weekday and hour, and keeps it. If a fetch fails or comes back incomplete,
-the last good copy stays, however old.
+Your Home Assistant fetches the ITU's links once a week, on its own weekday
+and hour, and keeps them. If a fetch fails or comes back incomplete, the last
+good copy stays, however old. The OFDS routes are shipped with the
+integration and change only with a release.
 
 ---
 
@@ -488,8 +505,8 @@ them.
 **About your location.** Nothing. Your home's location is used only inside
 your Home Assistant, to work out each marker's distance. Cloudflare receives
 your token and the time window of the request; the ITU receives the request
-for its links. The cable data is shipped with the integration and is not
-downloaded. Each service sees your internet address, as any website does.
+for its links. The cable data and the OFDS routes are shipped with the
+integration and are not downloaded. Each service sees your internet address, as any website does.
 
 **How much.** Sizes measured on 25 November 2026, unless the table says
 otherwise.
@@ -499,7 +516,7 @@ otherwise.
 | Cloudflare Radar, outages | one request every 15 minutes, with your token: the records of the last 24 hours | 447 bytes on the wire (one record) | a refused token stops the requests and asks you for a new one. HTTP 429: waits as long as Cloudflare asks, or 15 minutes, doubling up to 2 hours. Other errors: tried again after 15, 30 and 60 minutes, then every 2 hours. The last good answer is kept for 2 hours; after that the markers go |
 | Cloudflare Radar, places | the countries' centre points once a day; a region's point the first time a record names it, then kept | the country list: 36,905 bytes (23 November 2026) | the copy you have stays in use |
 | ITU Broadband Maps | the whole layer once a week, in 9 requests 3 seconds apart, about 36 seconds in all | about 0.9 MB on the wire (111,537 bytes for each 5,000 links) | HTTP 429: waits as long as the ITU asks, or an hour, doubling up to a day. Other errors: tried again the next day. The last good copy stays |
-| Your browser | from your Home Assistant, not from the internet: the cable file when **All cables** is ticked, the landing points when **Landing points** is ticked, and the links file when **Terrestrial links** is ticked | cables 113,323 bytes; landing points 38,160 bytes; links 296,105 bytes | |
+| Your browser | from your Home Assistant, not from the internet: the cable file when **All cables** is ticked, the landing points when **Landing points** is ticked, and the links file when **Terrestrial links** is ticked | cables 113,323 bytes; landing points 38,160 bytes; links 480,561 bytes (the ITU's links and the OFDS routes, 27 November 2026) | |
 
 Untick **Terrestrial links from ITU** (**Reconfigure**) to stop the weekly
 fetch. Delete the entry to stop everything.
@@ -609,14 +626,25 @@ Found a mistake in a translation, or need another language? Tell us at
   ITU's is shipped in this repository: each installation fetches the links for
   its own user. This integration draws them as ITU publishes them, rounded to
   3 decimals (about 110 m), with repeated links of the same kind drawn once.
+* **Terrestrial fibre routes**: the Open Fibre Data Standard's public data,
+  <https://ofds.info>, from the Open Telecoms Data project's repository
+  <https://github.com/Open-Telecoms-Data/OFDS-public-data>. Re-published with
+  the permission of Steve Song (Internet Society), who asked that ofds.info be
+  credited as the source; not under an open licence and not covered by this
+  repository's MIT licence. This integration kept only the lines and whether a
+  route is operational, rounded them to 3 decimals and simplified each to
+  within that rounding, with repeated routes drawn once
+  ([CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md)).
 * **The outage pictures** were drawn for StrausbergAutomationWorks, under the
   MIT licence.
 * **The map card** is [LiveTrackMapCard](https://github.com/StrausbergAutomationWorks/LiveTrackMapCard),
   MIT, a copy of [ha-map-card](https://github.com/nathan-gs/ha-map-card) by
   nathan-gs, MIT. Its map tiles and their credits are in its README.
 
-⚠ **Non-commercial use only.** All three data sources allow non-commercial use
-only. The code is MIT, but the data it shows may not be used commercially.
+⚠ **Non-commercial use only.** The outage records, the cable data and the
+ITU's links allow non-commercial use only, and the OFDS routes are shared by
+permission, not under an open licence. The code is MIT, but the data it shows
+may not be used commercially.
 
 None of these organisations made or endorsed this integration. Which licence
 covers which part of this repository: [ATTRIBUTION.md](ATTRIBUTION.md).
@@ -625,7 +653,8 @@ covers which part of this repository: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 **For developers:** the entities follow the shared Live Track map contract,
 so every module renders on one map. `tools/build_cables.py` rebuilds the cable
-files from Hotham's repository. The tests run with
+files from Hotham's repository, and `tools/build_ofds.py` the OFDS routes from
+the OFDS public data. The tests run with
 `python -m unittest discover -s tests`.
 
 ---
@@ -638,6 +667,7 @@ Outage Center · submarine cables · undersea cables · subsea cables · submari
 cable map · cable cut · cable landing points · TeleGeography · Submarine Cable
 Map · terrestrial fibre · fiber optic map · fibre backbone · microwave links ·
 ITU · ITU Broadband Maps · BBmaps · Infrastructure Connectivity Map ·
+Open Fibre Data Standard · OFDS ·
 Internetausfall · Seekabel · panne internet · câbles sous-marins ·
 internetstoring · zeekabels · 断网 · 海底光缆 · corte de internet · cables
 submarinos · interruzione internet · cavi sottomarini · відключення інтернету ·

@@ -6,6 +6,9 @@
   last good total, changes nothing: the last good file stays, however old (reference data, not news).
 * A good fetch writes the file atomically, then tells the sensor; the next fetch is this install's slot a week on.
 * Never raises into Home Assistant; failures are logged at debug and kept in `reason`.
+* Two files (ofds.py): `itu` is ITU's, the one cached in .storage and judged by the fetch; `links` is what the layer
+  serves, ITU's merged with the shipped OFDS shapes, rebuilt at start and after each good fetch. With no ITU file
+  yet, `links` is OFDS alone, so the layer draws from the first minute.
 """
 
 from __future__ import annotations
@@ -24,7 +27,7 @@ from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_track_point_in_utc_time
 
-from . import itu
+from . import itu, ofds
 from .const import USER_AGENT
 
 _LOGGER = logging.getLogger(__name__)
@@ -45,6 +48,14 @@ def _write(path: str, data: bytes) -> None:
     os.replace(tmp, path)
 
 
+def _read_ofds(path: str) -> ofds.Shapes | None:
+    try:
+        with open(path, "rb") as fh:
+            return ofds.Shapes.from_gz(fh.read())
+    except (OSError, ValueError):
+        return None
+
+
 def _ts(iso: str | None) -> float | None:
     if not iso:
         return None
@@ -55,10 +66,13 @@ def _ts(iso: str | None) -> float | None:
 
 
 class LinksFetcher:
-    def __init__(self, hass: HomeAssistant, entry_id: str) -> None:
+    def __init__(self, hass: HomeAssistant, entry_id: str, ofds_path: str | None = None) -> None:
         self.hass = hass
         self.entry_id = entry_id
-        self.links: itu.Links | None = None
+        self.itu: itu.Links | None = None          # ITU's file: cached, judged, written
+        self.ofds: ofds.Shapes | None = None       # the shipped OFDS shapes
+        self.links: itu.Links | None = None        # what the layer serves: the two merged
+        self._ofds_path = ofds_path
         self.reason: str | None = None
         self.next_at: float | None = None
         self._path = hass.config.path(".storage", itu.CACHE_FILE)
@@ -71,8 +85,13 @@ class LinksFetcher:
     # ------------------------------------------------------------ life
 
     async def async_start(self) -> None:
-        self.links = await self.hass.async_add_executor_job(_read, self._path)
-        last = _ts(self.links.fetched_at) if self.links else None
+        self.itu = await self.hass.async_add_executor_job(_read, self._path)
+        if self._ofds_path:
+            self.ofds = await self.hass.async_add_executor_job(_read_ofds, self._ofds_path)
+            if self.ofds is None:
+                _LOGGER.debug("OFDS shapes: %s not readable; ITU's links alone", self._ofds_path)
+        self.links = await self.hass.async_add_executor_job(ofds.combine, self.itu, self.ofds)
+        last = _ts(self.itu.fetched_at) if self.itu else None
         self._schedule(itu.next_due(self.entry_id, last, time.time()))
 
     async def async_stop(self) -> None:
@@ -128,7 +147,8 @@ class LinksFetcher:
         except OSError as err:
             # Still served from memory until a restart; the next good fetch writes again.
             _LOGGER.debug("ITU links: could not write %s: %s", itu.CACHE_FILE, err)
-        self.links = built
+        self.itu = built
+        self.links = await self.hass.async_add_executor_job(ofds.combine, built, self.ofds)
         self._failures = 0
         self.reason = None
         for cb in list(self._listeners):
@@ -164,7 +184,7 @@ class LinksFetcher:
                 break
         else:
             return "too_many", None, None
-        last_total = self.links.number_matched if self.links else None
+        last_total = self.itu.number_matched if self.itu else None
         verdict = builder.verdict(last_total)
         if verdict:
             return verdict, None, None
@@ -175,8 +195,10 @@ class LinksFetcher:
     # ------------------------------------------------------------ for diagnostics
 
     def state(self) -> dict[str, Any]:
-        return {"has_file": self.links is not None, "digest": self.links.digest if self.links else None,
-                "meta": self.links.meta if self.links else None, "reason": self.reason,
+        return {"has_file": self.itu is not None, "digest": self.itu.digest if self.itu else None,
+                "meta": self.itu.meta if self.itu else None, "reason": self.reason,
+                "ofds": self.ofds.meta if self.ofds else None,
+                "served_digest": self.links.digest if self.links else None,
                 "failures": self._failures,
                 "next_at": datetime.fromtimestamp(self.next_at, tz=timezone.utc).isoformat() if self.next_at else None,
                 "slot_offset_s": itu.slot_offset_s(self.entry_id)}

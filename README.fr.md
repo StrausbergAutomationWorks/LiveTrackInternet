@@ -6,9 +6,10 @@
 Assistant, sur une seule carte.** Live Track Internet affiche sur votre carte
 Home Assistant les pannes d'internet que Cloudflare Radar enregistre partout
 dans le monde, avec leur cause. Il dessine aussi chaque câble sous-marin et ses
-points d'atterrissement, et les liaisons en fibre et par faisceau hertzien
-entre les villes que l'UIT recense. Quand une panne nomme un câble, ce câble
-est dessiné en rouge.
+points d'atterrissement, les liaisons en fibre et par faisceau hertzien entre
+les villes que l'UIT recense, et les tracés en fibre de 36 réseaux tirés des
+données publiques de l'Open Fibre Data Standard. Quand une panne nomme un
+câble, ce câble est dessiné en rouge.
 
 > **Live Track Internet est un module de Live Track**, une famille
 > d'intégrations Home Assistant qui dessinent tout ce qui bouge, et la météo
@@ -23,13 +24,13 @@ est dessiné en rouge.
 > [Proposez-le](#aidez-le-à-grandir), ou ajoutez-le vous-même : nous vous
 > aiderons à le faire.
 
-**État : 0.3.4, publié.** Dans le catalogue du Marketplace ([l'installer
+**État : 0.4.0, publié.** Dans le catalogue du Marketplace ([l'installer
 ci-dessous](#installation-pas-à-pas)).
 
 Œuvre originale de StrausbergAutomationWorks. Sans lien avec, ni approbation
 de, Cloudflare, Tristan Hotham, TeleGeography, l'Union internationale des
-télécommunications (UIT), ni aucun propriétaire de câble ou opérateur de
-réseau.
+télécommunications (UIT), l'Internet Society, le projet Open Telecoms Data,
+ni aucun propriétaire de câble ou opérateur de réseau.
 
 > ⚠ **Ce n'est pas une surveillance de votre propre connexion.** Les pannes
 > sont des fiches que des personnes chez Cloudflare rédigent, souvent des
@@ -72,7 +73,7 @@ carte. Toutes commencent **désactivées** : cochez une case pour l'afficher.
 |---|---|---|
 | **Tous les câbles** : chaque câble sous-marin, 608 en service et 105 prévus, en lignes fines ; un clic donne son nom, ses propriétaires, sa longueur et ses pays d'atterrissement | le monde entier | le jeu de données de Tristan Hotham tiré des données de câbles de TeleGeography, fourni avec l'intégration |
 | **Points d'atterrissement** : les 1 928 lieux où les câbles arrivent à terre, en petits points | le monde entier | le même |
-| **Liaisons terrestres** : liaisons en fibre et par faisceau hertzien entre les villes, à terre, dessinées en ligne droite d'un nœud au suivant | les pays où l'UIT les a recueillies ([où](#où-il-fonctionne)) | ITU Broadband Maps (BBmaps), téléchargées par votre Home Assistant une fois par semaine |
+| **Liaisons terrestres** : liaisons en fibre et par faisceau hertzien entre les villes, à terre, dessinées en ligne droite d'un nœud au suivant, et tracés en fibre dessinés le long de leur chemin approximatif | les pays où l'UIT les a recueillies, et 36 réseaux dans 31 pays ([où](#où-il-fonctionne)) | ITU Broadband Maps (BBmaps), téléchargées par votre Home Assistant une fois par semaine ; les données publiques de l'Open Fibre Data Standard (OFDS), fournies avec l'intégration |
 
 ### Activé par votre propre clé ou compte gratuit
 
@@ -98,10 +99,13 @@ Il s'obtient en quelques minutes : [pas à pas ci-dessous](#clés-gratuites-qui-
 | **Océanie** | environ 1 400 liaisons terrestres | ITU Broadband Maps | rien |
 | **Russie, Asie du Nord et de l'Est** | environ 1 500 liaisons terrestres | ITU Broadband Maps | rien |
 | **Asie du Sud et du Sud-Est** | environ 9 500 liaisons terrestres | ITU Broadband Maps | rien |
+| **31 pays sur six continents** | les tracés en fibre de 36 réseaux, environ 3 100 en tout | données publiques de l'OFDS | rien |
 
 Les nombres de liaisons ont été mesurés le 25 novembre 2026 et sont
 approximatifs : chaque liaison est comptée par sa première extrémité. L'UIT
-publie environ 40 000 liaisons en tout.
+publie environ 40 000 liaisons en tout. Les tracés de l'OFDS ont été comptés le
+27 novembre 2026 ; chaque réseau figure dans
+[CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md).
 
 ⚠ **La couverture des liaisons terrestres est inégale.** L'UIT montre ce que
 les opérateurs et les régulateurs lui ont fourni. Certains pays sont dessinés
@@ -202,7 +206,8 @@ version et redémarrez.
    pourrez ajouter un jeton plus tard.
 4. **Liaisons terrestres de l'UIT** : laissez la case cochée. Décochez-la si
    vous ne voulez pas que votre Home Assistant télécharge les liaisons auprès
-   de l'UIT une fois par semaine (environ 1 Mo).
+   de l'UIT une fois par semaine (environ 1 Mo). La décocher retire toute la
+   couche Liaisons terrestres, tracés de l'OFDS compris.
 5. Choisissez **Valider**.
 
 C'est tout. L'entrée s'appelle **Cloudflare Radar** avec un jeton, ou
@@ -211,7 +216,8 @@ dessinerait chaque panne deux fois, elle est donc refusée.
 
 * Les couches des câbles et des points d'atterrissement sont là tout de suite.
 * Avec un jeton, les pannes en cours apparaissent en moins d'une minute.
-* Les liaisons terrestres apparaissent quelques minutes après la
+* Dans la couche des liaisons terrestres, les tracés de l'OFDS sont là tout de
+  suite ; les liaisons de l'UIT apparaissent quelques minutes après la
   configuration, quand le premier téléchargement auprès de l'UIT est terminé.
 
 Chaque couche commence désactivée. Cochez-la dans le sélecteur de couches de la
@@ -468,9 +474,17 @@ opérateurs et les régulateurs. Chaque liaison est dessinée telle que l'UIT la
 publie : une ligne droite d'un nœud au suivant, pas le chemin que suit le
 câble sur le terrain.
 
+À côté, les tracés en fibre de 36 réseaux dans 31 pays, tirés des données
+publiques de l'Open Fibre Data Standard (OFDS, <https://ofds.info>). Le projet
+OFDS a numérisé chaque réseau d'après une carte rendue publique par son
+opérateur, un régulateur ou un rapport. Ces lignes suivent un chemin sur le
+terrain, mais approximatif : selon le projet, les points de présence peuvent
+être approximatifs et les chemins entre eux sont souvent indicatifs, dans
+plusieurs réseaux devinés d'après des itinéraires routiers.
+
 | Ligne | Ce que c'est |
 |---|---|
-| prune | fibre, en service |
+| prune | fibre, en service (des deux sources) |
 | jaune au bord noir | faisceau hertzien, en service |
 | orange | prévue, proposée ou en construction (faisceau hertzien au bord noir) |
 | gris | sans état indiqué (faisceau hertzien au bord noir) |
@@ -481,12 +495,14 @@ distingue de la fibre.
 
 ⚠ L'UIT n'enregistre ni opérateur, ni nom, ni capacité, ni date pour une
 liaison : une liaison n'est donc pas cliquable, et aucune panne ne lui est
-rattachée.
+rattachée. Les tracés de l'OFDS sont dessinés de la même façon : pas
+cliquables, et rattachés à aucune panne.
 
-Votre Home Assistant télécharge toute la couche auprès de l'UIT une fois par
-semaine, à son propre jour et à sa propre heure, et la conserve. Si un
-téléchargement échoue ou revient incomplet, la dernière bonne copie reste,
-quel que soit son âge.
+Votre Home Assistant télécharge les liaisons de l'UIT une fois par semaine, à
+son propre jour et à sa propre heure, et les conserve. Si un téléchargement
+échoue ou revient incomplet, la dernière bonne copie reste, quel que soit son
+âge. Les tracés de l'OFDS sont fournis avec l'intégration et ne changent
+qu'avec une nouvelle version.
 
 ---
 
@@ -527,8 +543,8 @@ base de données ne grossisse pas avec eux.
 **À propos de votre position.** Rien. La position de votre domicile ne sert
 que dans votre Home Assistant, à calculer la distance de chaque marqueur.
 Cloudflare reçoit votre jeton et la période de la requête ; l'UIT reçoit la
-demande de ses liaisons. Les données des câbles sont fournies avec
-l'intégration et ne sont pas téléchargées. Chaque service voit votre adresse
+demande de ses liaisons. Les données des câbles et les tracés de l'OFDS sont
+fournis avec l'intégration et ne sont pas téléchargés. Chaque service voit votre adresse
 internet, comme tout site web.
 
 **Combien.** Tailles mesurées le 25 novembre 2026, sauf indication contraire
@@ -539,7 +555,7 @@ dans le tableau.
 | Cloudflare Radar, pannes | une requête toutes les 15 minutes, avec votre jeton : les fiches des dernières 24 heures | 447 octets transférés (une fiche) | un jeton refusé arrête les requêtes et vous en demande un nouveau. HTTP 429 : attend le temps que Cloudflare demande, ou 15 minutes, en doublant jusqu'à 2 heures. Autres erreurs : nouvel essai après 15, 30 et 60 minutes, puis toutes les 2 heures. La dernière bonne réponse est gardée 2 heures ; ensuite les marqueurs disparaissent |
 | Cloudflare Radar, lieux | les points centraux des pays une fois par jour ; le point d'une région la première fois qu'une fiche la nomme, puis conservé | la liste des pays : 36 905 octets (23 novembre 2026) | la copie que vous avez reste utilisée |
 | ITU Broadband Maps | toute la couche une fois par semaine, en 9 requêtes à 3 secondes d'intervalle, environ 36 secondes en tout | environ 0,9 Mo transférés (111 537 octets par tranche de 5 000 liaisons) | HTTP 429 : attend le temps que l'UIT demande, ou une heure, en doublant jusqu'à un jour. Autres erreurs : nouvel essai le lendemain. La dernière bonne copie reste |
-| Votre navigateur | depuis votre Home Assistant, pas depuis internet : le fichier des câbles quand **Tous les câbles** est cochée, les points d'atterrissement quand **Points d'atterrissement** est cochée, et le fichier des liaisons quand **Liaisons terrestres** est cochée | câbles 113 323 octets ; points d'atterrissement 38 160 octets ; liaisons 296 105 octets | |
+| Votre navigateur | depuis votre Home Assistant, pas depuis internet : le fichier des câbles quand **Tous les câbles** est cochée, les points d'atterrissement quand **Points d'atterrissement** est cochée, et le fichier des liaisons quand **Liaisons terrestres** est cochée | câbles 113 323 octets ; points d'atterrissement 38 160 octets ; liaisons 480 561 octets (les liaisons de l'UIT et les tracés de l'OFDS, 27 novembre 2026) | |
 
 Décochez **Liaisons terrestres de l'UIT** (**Reconfigurer**) pour arrêter le
 téléchargement hebdomadaire. Supprimez l'entrée pour tout arrêter.
@@ -658,15 +674,26 @@ langue ? Dites-le-nous sur
   télécharge les liaisons pour son propre utilisateur. Cette intégration les
   dessine telles que l'UIT les publie, arrondies à 3 décimales (environ 110 m),
   les liaisons répétées du même genre n'étant dessinées qu'une fois.
+* **Tracés en fibre terrestres** : les données publiques de l'Open Fibre Data
+  Standard, <https://ofds.info>, du dépôt du projet Open Telecoms Data
+  <https://github.com/Open-Telecoms-Data/OFDS-public-data>. Republiées avec la
+  permission de Steve Song (Internet Society), qui a demandé que ofds.info soit
+  cité comme source ; pas sous licence libre, et non couvertes par la licence
+  MIT de ce dépôt. Cette intégration n'a gardé que les lignes et l'état de
+  service, les a arrondies à 3 décimales et a simplifié chacune dans la limite
+  de cet arrondi, les tracés répétés n'étant dessinés qu'une fois
+  ([CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md)).
 * **Les images des pannes** ont été dessinées pour StrausbergAutomationWorks,
   sous licence MIT.
 * **La carte** est [LiveTrackMapCard](https://github.com/StrausbergAutomationWorks/LiveTrackMapCard),
   MIT, une copie de [ha-map-card](https://github.com/nathan-gs/ha-map-card) de
   nathan-gs, MIT. Ses fonds de carte et leurs crédits sont dans son README.
 
-⚠ **Usage non commercial seulement.** Les trois sources de données
-n'autorisent qu'un usage non commercial. Le code est sous MIT, mais les données
-qu'il affiche ne peuvent pas être utilisées à des fins commerciales.
+⚠ **Usage non commercial seulement.** Les relevés de pannes, les données des
+câbles et les liaisons de l'UIT n'autorisent qu'un usage non commercial, et les
+tracés de l'OFDS sont partagés sur permission, pas sous licence libre. Le code
+est sous MIT, mais les données qu'il affiche ne peuvent pas être utilisées à
+des fins commerciales.
 
 Aucune de ces organisations n'a créé ni approuvé cette intégration. Quelle
 licence couvre quelle partie de ce dépôt : [ATTRIBUTION.md](ATTRIBUTION.md).
@@ -676,7 +703,8 @@ licence couvre quelle partie de ce dépôt : [ATTRIBUTION.md](ATTRIBUTION.md).
 **Pour les développeurs :** les entités suivent le contrat de carte commun de
 Live Track, si bien que chaque module s'affiche sur une seule carte.
 `tools/build_cables.py` reconstruit les fichiers des câbles depuis le dépôt de
-Hotham. Les tests se lancent avec `python -m unittest discover -s tests`.
+Hotham, et `tools/build_ofds.py` les tracés de l'OFDS depuis ses données
+publiques. Les tests se lancent avec `python -m unittest discover -s tests`.
 
 ---
 
@@ -688,7 +716,8 @@ d'accès · Cloudflare Radar · Radar Outage Center · câbles sous-marins · c�
 sous-marin · carte des câbles sous-marins · câble coupé · points
 d'atterrissement · TeleGeography · Submarine Cable Map · fibre terrestre ·
 carte de la fibre optique · réseau de fibre · faisceaux hertziens · UIT ·
-ITU Broadband Maps · BBmaps · Infrastructure Connectivity Map · internet
+ITU Broadband Maps · BBmaps · Infrastructure Connectivity Map · Open Fibre
+Data Standard · OFDS · internet
 outage · submarine cables · Internetausfall · Seekabel · internetstoring ·
 zeekabels · 断网 · 海底光缆 · corte de internet · cables submarinos ·
 interruzione internet · cavi sottomarini · відключення інтернету · підводні
