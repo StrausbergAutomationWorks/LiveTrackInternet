@@ -9,7 +9,9 @@ Internet outages, submarine cables and terrestrial links on the shared Live Trac
   ("cables in trouble") only with a token.
 * Terrestrial links: ITU Broadband Maps' fibre and microwave links, fetched by this install once a week (terrestrial.py,
   itu.py), and fibre routes from the Open Fibre Data Standard's public data, shipped in ofds/ (ofds.py), in one layer
-  unless the setup option is off; served without sign-in at the merged file's digest (views.py, D12).
+  unless the setup option is off; served without sign-in at the merged file's digest (views.py, D12). The OFDS
+  routes are clickable; ITU's links are not. The OFDS points of presence are their own point layer (D19), with the
+  same option.
 
 Original work, not affiliated with Cloudflare, Tristan Hotham, TeleGeography, ITU, the Internet Society or the Open
 Telecoms Data project.
@@ -40,6 +42,7 @@ from .terrestrial import LinksFetcher
 from .views import LinksView, PointsView
 
 LINKS_UNIQUE_ID = f"{DOMAIN}_terrestrial_links"   # sensor.py's; here to remove the row when the option is off
+POPS_UNIQUE_ID = f"{DOMAIN}_points_of_presence"    # sensor.py's; the same
 
 # ! A new platform needs a FULL Home Assistant restart, not a reload (06_MAP_CONTRACT.md D6a-0c).
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.GEO_LOCATION]
@@ -73,6 +76,15 @@ async def _register_once(hass: HomeAssistant, data: dict) -> None:
     if "links_view" not in data:
         hass.http.register_view(LinksView())   # 404 until a fetcher holds a file
         data["links_view"] = True
+    if "ofds_pops" not in data:
+        data["ofds_pops"] = await hass.async_add_executor_job(_read_pops)   # None if the file is not readable
+
+
+def _read_pops() -> ofds.Pops | None:
+    try:
+        return ofds.Pops((HERE / ofds.OFDS_DIR / ofds.POPS_FILE).read_bytes())
+    except (OSError, ValueError):
+        return None
 
 
 def itu_links_on(entry: ConfigEntry) -> bool:
@@ -80,11 +92,12 @@ def itu_links_on(entry: ConfigEntry) -> bool:
 
 
 def _remove_links_entity(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Option off: no publisher at all, so the map shows no dead checkbox (D12 rule 10). The cache file stays in
-    .storage (SAW-neutral)."""
+    """Option off: no Terrestrial links and no Points of presence publisher at all, so the map shows no dead checkbox
+    (D12 rule 10, D19 rule 10). The cache file stays in .storage (SAW-neutral)."""
     ent = er.async_get(hass)
-    if eid := ent.async_get_entity_id("sensor", DOMAIN, LINKS_UNIQUE_ID):
-        ent.async_remove(eid)
+    for uid in (LINKS_UNIQUE_ID, POPS_UNIQUE_ID):
+        if eid := ent.async_get_entity_id("sensor", DOMAIN, uid):
+            ent.async_remove(eid)
     dev = dr.async_get(hass)
     if device := dev.async_get_device(identifiers={(DOMAIN, f"{entry.entry_id}_itu")}):
         dev.async_update_device(device.id, remove_config_entry_id=entry.entry_id)

@@ -60,6 +60,9 @@
       },
       "terrestrial_links": {
         "name": "陆地链路"
+      },
+      "points_of_presence": {
+        "name": "网络接入点"
       }
     }
   },

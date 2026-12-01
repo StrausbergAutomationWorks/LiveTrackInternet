@@ -93,6 +93,23 @@ class TestPackage(unittest.TestCase):
             self.assertIn("terrestrial_links", d["entity"]["sensor"], f.name)
         self.assertEqual(load("itu").CACHE_FILE, "saw_itu_bbmaps_links.json.gz")   # SAW-neutral (project rule)
 
+    def test_points_of_presence_wiring(self):
+        """The OFDS points of presence (D19): id set at first registration, removed with the Terrestrial links row
+        when the option is off, served by the points view, named in every dialog."""
+        src = (COMP / "sensor.py").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r'^\s*self\.entity_id = f"sensor\.\{DOMAIN\}_points_of_presence"$', src,
+                                        re.M)), 1)
+        self.assertIn('self._attr_unique_id = f"{DOMAIN}_points_of_presence"', src)
+        init = (COMP / "__init__.py").read_text(encoding="utf-8")
+        self.assertIn('POPS_UNIQUE_ID = f"{DOMAIN}_points_of_presence"', init)
+        self.assertIn("for uid in (LINKS_UNIQUE_ID, POPS_UNIQUE_ID):", init)
+        views = (COMP / "views.py").read_text(encoding="utf-8")
+        self.assertRegex(views, r"class PointsView\(HomeAssistantView\):[\s\S]*?requires_auth = True")
+        self.assertIn("POPS_LAYER", views)
+        for f in [COMP / "strings.json", *(COMP / "translations").glob("*.json")]:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            self.assertTrue(d["entity"]["sensor"]["points_of_presence"]["name"], f.name)
+
     def test_count_sensor_entity_id(self):
         """SSOT 5.6: sensor.live_track_internet_outages, not built from the device name (measured 2026-11-24)."""
         src = (COMP / "sensor.py").read_text(encoding="utf-8")

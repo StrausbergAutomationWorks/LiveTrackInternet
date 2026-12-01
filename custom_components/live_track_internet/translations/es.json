@@ -60,6 +60,9 @@
       },
       "terrestrial_links": {
         "name": "Enlaces terrestres"
+      },
+      "points_of_presence": {
+        "name": "Puntos de presencia"
       }
     }
   },

@@ -60,6 +60,9 @@
       },
       "terrestrial_links": {
         "name": "Landverbindungen"
+      },
+      "points_of_presence": {
+        "name": "Netzknoten"
       }
     }
   },

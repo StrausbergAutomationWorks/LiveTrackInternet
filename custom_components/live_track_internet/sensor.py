@@ -1,5 +1,6 @@
 """The sensors: the outage count (SAW SSOT 5.6), the three cable publishers (SSOT section 2; contract D12, D19) and
-the terrestrial links publisher (SSOT 7.4; D12), the last only while the setup option is on.
+the terrestrial links publisher (SSOT 7.4; D12) and the points of presence (D19), the last two only while the setup
+option is on.
 
 Each is one per entry, so each KEEPS a unique_id and a device (06_MAP_CONTRACT.md D1). The entity ids are set before
 the entities are added, which Home Assistant takes as the suggested id at FIRST registration only (Home Assistant
@@ -35,6 +36,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
     fetcher: LinksFetcher | None = data.get(LINKS_FETCHER)
     if fetcher is not None:
         entities.append(TerrestrialLinks(fetcher, entry))
+        # The same option: untick Terrestrial links and the points of presence go too.
+        if (pops := data.get("ofds_pops")) is not None:
+            entities.append(PointsOfPresence(pops, entry))
     async_add_entities(entities)
 
 
@@ -183,8 +187,9 @@ class CablesInTrouble(CoordinatorEntity[OutageCoordinator], SensorEntity):
 
 class TerrestrialLinks(SensorEntity):
     """ITU's terrestrial links, from the file this install builds weekly, and the OFDS fibre routes shipped with the
-    integration, as lines from one merged file (SSOT 7.4; D12; ofds.py), off until ticked, not clickable. Available
-    once either is there (the OFDS routes at start); ITU's last good file stays, however old."""
+    integration, as lines from one merged file (SSOT 7.4; D12; ofds.py), off until ticked. The OFDS routes are
+    clickable (one key per span, its text in the file); ITU's are not. Available once either is there (the OFDS
+    routes at start); ITU's last good file stays, however old."""
 
     _attr_has_entity_name = True
     _attr_translation_key = "terrestrial_links"
@@ -221,3 +226,27 @@ class TerrestrialLinks(SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         links = self._fetcher.links
         return itu.publisher_attrs(links, ofds.ALL_STYLES) if links else {}
+
+
+class PointsOfPresence(SensorEntity):
+    """The OFDS points of presence as dots from the shipped point file (D19; ofds.py), off until ticked, clickable.
+    Static: the attributes change only with a release."""
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "points_of_presence"
+    _attr_should_poll = False
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_attribution = ofds.POPS_ATTRIBUTION
+    _attr_icon = "mdi:map-marker-radius-outline"
+    _unrecorded_attributes = frozenset({"points_url", "point_styles", "point_order", "layer_default"})
+
+    def __init__(self, pops: ofds.Pops, entry: ConfigEntry) -> None:
+        self._attr_unique_id = f"{DOMAIN}_points_of_presence"
+        self.entity_id = f"sensor.{DOMAIN}_points_of_presence"
+        self._attr_device_info = _itu_device(entry)
+        self._attr_native_value = pops.count
+        self._attrs = pops.attrs(cables.POINTS_PATH)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return self._attrs

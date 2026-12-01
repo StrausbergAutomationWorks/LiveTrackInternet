@@ -60,6 +60,9 @@
       },
       "terrestrial_links": {
         "name": "Наземні лінії"
+      },
+      "points_of_presence": {
+        "name": "Точки присутності"
       }
     }
   },

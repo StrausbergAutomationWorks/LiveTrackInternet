@@ -236,27 +236,33 @@ class LinksBuilder:
 # ------------------------------------------------------------------ the file as kept and served
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class Links:
     gz: bytes
     digest: str
     meta: dict[str, Any]
     keys: tuple[str, ...]
+    zones: dict[str, str]           # key -> event (style). ITU's keys are their own event; OFDS spans name theirs
 
     @classmethod
-    def from_gz(cls, gz: bytes, styles: dict[str, dict[str, Any]] | None = None) -> "Links":
+    def from_gz(cls, gz: bytes, styles: dict[str, dict[str, Any]] | None = None,
+                events: dict[str, str] | None = None) -> "Links":
         """Reads a file this module wrote (the cache), or the merged file ofds.combine writes (`styles`
-        ofds.ALL_STYLES); raises ValueError on anything else."""
+        ofds.ALL_STYLES, `events` the OFDS keys' styles); raises ValueError on anything else. A key whose event is
+        not in the table is left out, so the merged file read as ITU's cache has only ITU's keys."""
         try:
             doc = json.loads(gzip.decompress(gz))
         except (OSError, EOFError, ValueError) as err:
             raise ValueError("not a links file") from err
         if not isinstance(doc, dict) or not isinstance(doc.get("shapes"), dict) or not isinstance(doc.get("meta"), dict):
             raise ValueError("not a links file")
-        keys = tuple(sorted(k for k in doc["shapes"] if k in (STYLES if styles is None else styles)))
-        if not keys:
+        table = STYLES if styles is None else styles
+        ev = events or {}
+        zones = {k: ev.get(k, k) for k in sorted(doc["shapes"]) if ev.get(k, k) in table}
+        if not zones:
             raise ValueError("no known keys")
-        return cls(gz=gz, digest=hashlib.sha256(gz).hexdigest()[:12], meta=doc["meta"], keys=keys)
+        return cls(gz=gz, digest=hashlib.sha256(gz).hexdigest()[:12], meta=doc["meta"], keys=tuple(zones),
+                   zones=zones)
 
     @property
     def url(self) -> str:
@@ -279,11 +285,12 @@ class Links:
 
 
 def publisher_attrs(links: Links, styles: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
-    """The Terrestrial links sensor's attributes (section 7.4). Not clickable: no `info`."""
+    """The Terrestrial links sensor's attributes (section 7.4). ITU's links are not clickable (ITU names no operator or
+    route); the OFDS spans are, by the `info` in the file (ofds.py)."""
     table = STYLES if styles is None else styles
-    out: dict[str, Any] = {"shapes_url": links.url, "zones": {k: k for k in links.keys},
-                           "styles": {k: table[k] for k in links.keys}, "layer_default": LAYER_DEFAULT_OFF,
-                           "shape_order": SHAPE_ORDER}
+    out: dict[str, Any] = {"shapes_url": links.url, "zones": dict(links.zones),
+                           "styles": {ev: table[ev] for ev in sorted(set(links.zones.values()))},
+                           "layer_default": LAYER_DEFAULT_OFF, "shape_order": SHAPE_ORDER}
     if links.number_matched is not None:
         out["links_total"] = links.number_matched
     if links.fetched_at:

@@ -60,6 +60,9 @@
       },
       "terrestrial_links": {
         "name": "Verbindingen over land"
+      },
+      "points_of_presence": {
+        "name": "Netwerkknooppunten"
       }
     }
   },
