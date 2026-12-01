@@ -9,7 +9,7 @@ source's data are on screen. If you show this data to others, for example on a
 public dashboard, keep the credit with it and read the source's own terms.
 
 **The outage records, the cable data and the ITU's links allow non-commercial
-use only, and the OFDS routes are shared by permission, not under an open
+use only, and the OFDS data is shared by permission, not under an open
 licence.** The code in this repository is MIT; the data it ships or shows is
 not, and may not be used commercially.
 
@@ -22,7 +22,7 @@ None of these organisations made or endorsed this integration.
 | The code: every `.py` file, `custom_components/live_track_internet/strings.json` and `translations/`, `tools/`, `tests/` | MIT, in [LICENSE](LICENSE) |
 | The outage pictures, `custom_components/live_track_internet/icons/*.svg`, drawn for StrausbergAutomationWorks | MIT, in [LICENSE](LICENSE) |
 | The cable data, `custom_components/live_track_internet/cables/` (`web/cables.json.gz`, `landing_points.json.gz`, `catalog.json`) | CC BY-NC-SA 4.0, legal code in `cables/LICENSE.txt`, credit in [`cables/CREDIT.md`](custom_components/live_track_internet/cables/CREDIT.md) |
-| The OFDS fibre routes, `custom_components/live_track_internet/ofds/ofds_spans.json.gz` | re-published with the permission of Steve Song (Internet Society), 27 November 2026; no open licence; credit in [`ofds/CREDIT.md`](custom_components/live_track_internet/ofds/CREDIT.md) |
+| The OFDS fibre routes and points of presence, `custom_components/live_track_internet/ofds/ofds_spans.json.gz` and `ofds_pops.json.gz` | re-published with the permission of Steve Song (Internet Society), 27 November 2026; no open licence; credit in [`ofds/CREDIT.md`](custom_components/live_track_internet/ofds/CREDIT.md) |
 | The map card, `custom_components/live_track_internet/frontend/live-track-map-card.js` | MIT; the bundle keeps the licence notices of the code it includes (Leaflet and others) |
 | Outage records, read at runtime and never stored in this repository | CC BY-NC 4.0, Cloudflare's |
 | Terrestrial links, read at runtime and never stored in this repository | the ITU's terms of use |
@@ -32,7 +32,7 @@ None of these organisations made or endorsed this integration.
 | File | From | Licence |
 |---|---|---|
 | `custom_components/live_track_internet/cables/web/cables.json.gz`, `landing_points.json.gz`, `catalog.json` | Hotham, T. (2026), *The internet's seabed: submarine cables, when they were laid, who owns them and where they crowd together*, Zenodo, <https://doi.org/10.5281/zenodo.23856607>; repository <https://github.com/Tristan-Hotham/submarine-cables>, commit `8ddb44d`. Hotham's data is derived from TeleGeography's [Submarine Cable Map](https://www.submarinecablemap.com/) and credited to TeleGeography | CC BY-NC-SA 4.0 |
-| `custom_components/live_track_internet/ofds/ofds_spans.json.gz` | the Open Fibre Data Standard's public data, <https://ofds.info>; repository <https://github.com/Open-Telecoms-Data/OFDS-public-data>, commit `fd9b7fc`, every `*_ofds-spans_*.geojson` | by permission (Steve Song, Internet Society, 27 November 2026) |
+| `custom_components/live_track_internet/ofds/ofds_spans.json.gz`, `ofds_pops.json.gz` | the Open Fibre Data Standard's public data, <https://ofds.info>; repository <https://github.com/Open-Telecoms-Data/OFDS-public-data>, commit `fd9b7fc`, every `*_ofds-spans_*.geojson` and `*_ofds-nodes_*.geojson` | by permission (Steve Song, Internet Society, 27 November 2026) |
 | `custom_components/live_track_internet/frontend/live-track-map-card.js` | [LiveTrackMapCard](https://github.com/StrausbergAutomationWorks/LiveTrackMapCard) release, vendored byte for byte; derived from [nathan-gs/ha-map-card](https://github.com/nathan-gs/ha-map-card) | MIT |
 
 **What Live Track Internet changed in the cable data:** joined Hotham's cable
@@ -50,17 +50,25 @@ The credit line on the map:
 
 > Cables: Hotham (2026), The internet's seabed, doi:10.5281/zenodo.23856607, from TeleGeography data, CC BY-NC-SA 4.0 (creativecommons.org/licenses/by-nc-sa/4.0), converted and joined by Live Track Internet
 
-**What Live Track Internet changed in the OFDS data:** kept only the lines and
-whether a route is operational (no name, operator or owner reaches the file);
+**What Live Track Internet changed in the OFDS data:** kept the lines and the
+points of presence, and from their properties only the names (of the route or
+point, its network and the organisations the data names as operator, cable
+owner and infrastructure provider) and whether each is operational, for the
+text a click on the map shows; no ids or styling fields;
 rounded the coordinates to 3 decimals (about 110 m); dropped repeated points;
 simplified each line to within one rounding step; left out repeated routes.
 Nothing was added to or corrected in the data. The OFDS project says its
 routes are approximations, digitised from maps that operators, regulators or
-reports made public. `tools/build_ofds.py` rebuilds the file from the OFDS
+reports made public. `tools/build_ofds.py` rebuilds the files from the OFDS
 repository. The OFDS routes are drawn in the Terrestrial links layer beside
 the ITU's links, and the layer's credit line then names both:
 
 > Terrestrial links: ITU Broadband Maps (BBmaps), bbmaps.itu.int, © ITU, schematic links from node to node; OFDS public data, ofds.info, approximate routes from operators' public maps, placed on the map by Live Track Internet
+
+The points of presence are their own layer, Points of presence, with their own
+credit line:
+
+> Points of presence: OFDS public data, ofds.info, approximate places from operators' public maps, placed on the map by Live Track Internet
 
 ## Read at runtime with the user's own token
 

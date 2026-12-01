@@ -56,9 +56,11 @@ def _cables_device(entry: ConfigEntry) -> DeviceInfo:
 
 
 def _itu_device(entry: ConfigEntry) -> DeviceInfo:
-    return DeviceInfo(identifiers={(DOMAIN, f"{entry.entry_id}_itu")}, name="ITU Broadband Maps",
-                      manufacturer="International Telecommunication Union (ITU)",
-                      model="Infrastructure Connectivity Map, terrestrial links", sw_version=VERSION,
+    # ! The identifier keeps "_itu" for ever (entities hang on it); only the display name follows the sources, which
+    # since 0.4.0 are ITU's links and the OFDS routes and points of presence (renamed 2026-12-01).
+    return DeviceInfo(identifiers={(DOMAIN, f"{entry.entry_id}_itu")}, name="Terrestrial networks",
+                      manufacturer="ITU Broadband Maps and OFDS public data",
+                      model="Terrestrial links and points of presence", sw_version=VERSION,
                       entry_type=DeviceEntryType.SERVICE, configuration_url="https://bbmaps.itu.int")
 
 

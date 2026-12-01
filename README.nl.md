@@ -7,7 +7,7 @@
 waar ook ter wereld registreert, met hun oorzaak, op je Home Assistant-kaart.
 Het tekent ook elke zeekabel met zijn aanlandingspunten, de glasvezel- en
 straalverbindingen tussen plaatsen die de ITU registreert, en de
-glasvezeltracés van 36 netwerken uit de openbare gegevens van de Open Fibre
+glasvezeltracés en netwerkknooppunten van 36 netwerken uit de openbare gegevens van de Open Fibre
 Data Standard. Als een storing een kabel noemt, wordt die kabel rood getekend.
 
 > **Live Track Internet is één module van Live Track**, een familie van Home
@@ -71,7 +71,8 @@ staan allemaal eerst **uit**: vink een vakje aan om de laag te tonen.
 |---|---|---|
 | **Alle kabels**: elke zeekabel, 608 in gebruik en 105 gepland, als dunne lijnen; klik er een aan voor naam, eigenaars, lengte en aanlandingslanden | de hele wereld | de dataset van Tristan Hotham met de kabelgegevens van TeleGeography, meegeleverd met de integratie |
 | **Aanlandingspunten**: de 1.928 plaatsen waar kabels aan land komen, als kleine stippen | de hele wereld | dezelfde |
-| **Verbindingen over land**: glasvezel- en straalverbindingen tussen plaatsen op het land, recht van het ene knooppunt naar het volgende getekend, en glasvezeltracés langs hun bij benadering gevolgde route | de landen waar de ITU ze heeft verzameld, en 36 netwerken in 31 landen ([waar](#waar-het-werkt)) | ITU Broadband Maps (BBmaps), eens per week door je Home Assistant opgehaald; de openbare gegevens van de Open Fibre Data Standard (OFDS), met de integratie meegeleverd |
+| **Verbindingen over land**: glasvezel- en straalverbindingen tussen plaatsen op het land, recht van het ene knooppunt naar het volgende getekend, en glasvezeltracés langs hun bij benadering gevolgde route; klik op een glasvezeltracé voor naam, netwerk en beheerder | de landen waar de ITU ze heeft verzameld, en 36 netwerken in 31 landen ([waar](#waar-het-werkt)) | ITU Broadband Maps (BBmaps), eens per week door je Home Assistant opgehaald; de openbare gegevens van de Open Fibre Data Standard (OFDS), met de integratie meegeleverd |
+| **Netwerkknooppunten**: de 2.927 plaatsen waar die 36 netwerken apparatuur hebben, als kleine stippen; klik op een stip voor naam, netwerk en beheerder | 36 netwerken in 31 landen ([waar](#waar-het-werkt)) | de openbare OFDS-gegevens, met de integratie meegeleverd |
 
 ### Aangezet met je eigen gratis sleutel of account
 
@@ -97,7 +98,7 @@ Je hebt het in een paar minuten: [stap voor stap hieronder](#gratis-sleutels-die
 | **Oceanië** | ongeveer 1.400 verbindingen over land | ITU Broadband Maps | niets |
 | **Rusland, Noord- en Oost-Azië** | ongeveer 1.500 verbindingen over land | ITU Broadband Maps | niets |
 | **Zuid- en Zuidoost-Azië** | ongeveer 9.500 verbindingen over land | ITU Broadband Maps | niets |
-| **31 landen op zes continenten** | de glasvezeltracés van 36 netwerken, ongeveer 3.100 in totaal | openbare OFDS-gegevens | niets |
+| **31 landen op zes continenten** | de glasvezeltracés van 36 netwerken, ongeveer 3.100 in totaal, en hun 2.927 netwerkknooppunten | openbare OFDS-gegevens | niets |
 
 De aantallen verbindingen zijn gemeten op 25 november 2026 en zijn grof: elke
 verbinding wordt geteld bij haar eerste uiteinde. De ITU publiceert in totaal
@@ -200,10 +201,10 @@ en herstart je.
    ([zo krijg je er een](#gratis-sleutels-die-meer-aanzetten-stap-voor-stap)).
    Laat het leeg om alleen de kabels en verbindingen te tonen; een token kun
    je later toevoegen.
-4. **Verbindingen over land van de ITU**: laat dit aangevinkt. Vink het uit als
+4. **Verbindingen over land**: laat dit aangevinkt. Vink het uit als
    je niet wilt dat je Home Assistant de verbindingen eens per week bij de ITU
    ophaalt (ongeveer 1 MB). Uitvinken haalt de hele laag Verbindingen over land
-   weg, de OFDS-tracés incluis.
+   weg, de OFDS-tracés incluis, en ook de laag Netwerkknooppunten.
 5. Kies **Verzend**.
 
 Dat is alles. Het item heet **Cloudflare Radar** met een token, of **Submarine
@@ -212,19 +213,20 @@ tekenen, dus dat wordt geweigerd.
 
 * De lagen van de kabels en aanlandingspunten zijn er meteen.
 * Met een token verschijnen lopende storingen binnen een minuut.
-* In de laag Verbindingen over land zijn de OFDS-tracés er meteen; de
+* De netwerkknooppunten en, in de laag Verbindingen over land, de OFDS-tracés
+  zijn er meteen; de
   verbindingen van de ITU verschijnen een paar minuten na het instellen, als de
   eerste ophaalbeurt bij de ITU klaar is.
 
 Elke laag staat eerst uit. Vink hem aan in de laagkeuze van de kaart om hem te
 zien ([De kaart op een dashboard zetten](#de-kaart-op-een-dashboard-zetten)).
 
-### Het token of het ITU-vakje later wijzigen
+### Het token of het vakje Verbindingen over land later wijzigen
 
 1. Open **Instellingen → Apparaten en diensten → Live Track Internet**.
 2. Open het menu met drie puntjes van het item en kies **Herconfigureer**.
 3. Plak een nieuw token, of laat het veld leeg om het token te houden dat je
-   hebt. Vink **Verbindingen over land van de ITU** aan of uit.
+   hebt. Vink **Verbindingen over land** aan of uit.
 4. Kies **Verzend**.
 
 Om het token te verwijderen verwijder je het item (**Verwijder** in hetzelfde
@@ -300,16 +302,18 @@ regel `- domain: geo_location` voor elke bron.
 **Op de kaart:**
 
 * De **laagkeuze** rechtsboven heeft een vakje voor elke laag: **Kabels met
-  storing**, **Alle kabels**, **Aanlandingspunten** en **Verbindingen over
-  land**. De keuze van elke kijker wordt in zijn eigen browser bewaard.
+  storing**, **Alle kabels**, **Aanlandingspunten**, **Verbindingen over
+  land** en **Netwerkknooppunten**. De keuze van elke kijker wordt in zijn eigen browser bewaard.
 * Elke storing is een rond plaatje van haar oorzaak met de landcode van twee
   letters ernaast. **Wijs** het aan om te zien waar en waarom; **klik** erop
   voor de beschrijving van Cloudflare, een link naar het bericht en de
   verkeerspagina van Cloudflare Radar voor elk netwerk, elke regio of elk land
   dat de storing noemt, vanaf de dag voor het begin ervan (hoogstens vier
   links).
-* **Klik** op een kabel voor naam, eigenaars, lengte en aanlandingslanden.
-  Verbindingen over land zijn niet aanklikbaar.
+* **Klik** op een kabel voor naam, eigenaars, lengte en aanlandingslanden, op
+  een glasvezeltracé uit de OFDS-gegevens voor naam, netwerk, beheerder en
+  status, en op een netwerkknooppunt voor hetzelfde. De verbindingen van de ITU
+  zijn niet aanklikbaar.
 * De **filterkaart** (`custom:live-track-map-filter-card`) kan storingen naar
   oorzaak verbergen.
 * De bronvermelding van elke bron verschijnt in de attributieregel van de
@@ -486,7 +490,12 @@ olijfgroen of kaki dan geel; de zwarte rand onderscheidt ze van glasvezel.
 
 ⚠ De ITU registreert voor een verbinding geen beheerder, naam, capaciteit of
 datum, dus een verbinding is niet aanklikbaar, en geen storing wordt eraan
-gekoppeld. De OFDS-tracés worden net zo getekend: niet aanklikbaar, en aan geen
+gekoppeld.
+
+**Klik op een OFDS-tracé** voor wat de OFDS-gegevens erover zeggen: de naam, het
+netwerk, de beheerder (en de eigenaar van de kabel, als dat een ander bedrijf
+is), of het in gebruik is, en het land. Zegt de naam niet welke plaatsen het
+tracé verbindt, dan zegt het venster het. Ook aan een OFDS-tracé wordt geen
 storing gekoppeld.
 
 Je Home Assistant haalt de verbindingen van de ITU eens per week op, op zijn
@@ -494,6 +503,17 @@ eigen dag van de week en zijn eigen uur, en bewaart ze. Mislukt een ophaalbeurt
 of komt die onvolledig terug, dan blijft de laatste goede kopie staan, hoe oud
 ook. De OFDS-tracés worden met de integratie meegeleverd en veranderen alleen
 met een nieuwe versie.
+
+### Netwerkknooppunten
+
+De 2.927 netwerkknooppunten van dezelfde 36 OFDS-netwerken, de plaatsen waar een
+netwerk apparatuur heeft, als kleine stippen: pruim waar de OFDS-gegevens het
+knooppunt in gebruik noemen, grijs waar ze geen status geven. Klik op een stip
+voor naam, netwerk, beheerder en status. De plaatsen zijn even benaderend als
+de tracés. De laag heeft een eigen vakje, **Netwerkknooppunten**, en hoort bij
+het vakje **Verbindingen over land** van de instelling: vink dat uit en ook
+deze laag verdwijnt. De gegevens worden met de integratie meegeleverd en
+veranderen alleen met een nieuwe versie.
 
 ---
 
@@ -505,12 +525,13 @@ met een nieuwe versie.
 | `sensor.live_track_internet_cables_in_trouble` | **Submarine cables Kabels met storing**: hoeveel kabels een lopende storing noemt (alleen met het token) |
 | `sensor.live_track_internet_all_cables` | **Submarine cables Alle kabels**: het aantal kabels, 713 |
 | `sensor.live_track_internet_landing_points` | **Submarine cables Aanlandingspunten**: het aantal aanlandingspunten, 1.928 |
-| `sensor.live_track_internet_terrestrial_links` | **ITU Broadband Maps Verbindingen over land**: hoeveel verbindingen er getekend zijn (alleen zolang **Verbindingen over land van de ITU** is aangevinkt) |
+| `sensor.live_track_internet_terrestrial_links` | **Terrestrial networks Verbindingen over land**: hoeveel verbindingen en tracés er getekend zijn (alleen zolang **Verbindingen over land** in de instelling is aangevinkt) |
+| `sensor.live_track_internet_points_of_presence` | **Terrestrial networks Netwerkknooppunten**: het aantal netwerkknooppunten, 2.927 (alleen zolang **Verbindingen over land** in de instelling is aangevinkt) |
 | `geo_location.outage_…` | één per lopende storing en plaats, genoemd naar het meldingsnummer van Cloudflare (`geo_location.outage_1754`); hij komt en gaat met de melding |
 
 Elke markering draagt `source: live_track_internet`, en haar status is haar
 afstand tot je huis in kilometers. De sensoren horen bij drie apparaten:
-**Cloudflare Radar**, **Submarine cables** en **ITU Broadband Maps**.
+**Cloudflare Radar**, **Submarine cables** en **Terrestrial networks**.
 
 De attributen van de storingssensor: `open_records` (alle lopende meldingen,
 ook die niet op de kaart), `not_on_map` en `last_success`.
@@ -531,8 +552,8 @@ database er niet door groeit.
 **Over je locatie.** Niets. De locatie van je huis wordt alleen in je Home
 Assistant gebruikt, om de afstand van elke markering te berekenen. Cloudflare
 krijgt je token en de periode van het verzoek; de ITU krijgt het verzoek om
-haar verbindingen. De kabelgegevens en de OFDS-tracés worden met de integratie
-meegeleverd en niet gedownload. Elke dienst ziet je internetadres, zoals elke website.
+haar verbindingen. De kabelgegevens en de OFDS-tracés en -knooppunten worden met de
+integratie meegeleverd en niet gedownload. Elke dienst ziet je internetadres, zoals elke website.
 
 **Hoeveel.** Groottes gemeten op 25 november 2026, tenzij de tabel iets anders
 zegt.
@@ -542,9 +563,9 @@ zegt.
 | Cloudflare Radar, storingen | één verzoek elke 15 minuten, met je token: de meldingen van de laatste 24 uur | 447 bytes over de lijn (één melding) | een geweigerd token stopt de verzoeken en vraagt je om een nieuw. HTTP 429: wacht zo lang als Cloudflare vraagt, of 15 minuten, verdubbelend tot 2 uur. Andere fouten: opnieuw na 15, 30 en 60 minuten, daarna elke 2 uur. Het laatste goede antwoord blijft 2 uur bewaard; daarna verdwijnen de markeringen |
 | Cloudflare Radar, plaatsen | de middelpunten van de landen eens per dag; het punt van een regio de eerste keer dat een melding haar noemt, daarna bewaard | de landenlijst: 36.905 bytes (23 november 2026) | de kopie die je hebt blijft in gebruik |
 | ITU Broadband Maps | de hele laag eens per week, in 9 verzoeken met 3 seconden ertussen, samen ongeveer 36 seconden | ongeveer 0,9 MB over de lijn (111.537 bytes per 5.000 verbindingen) | HTTP 429: wacht zo lang als de ITU vraagt, of een uur, verdubbelend tot een dag. Andere fouten: opnieuw de volgende dag. De laatste goede kopie blijft |
-| Je browser | van je Home Assistant, niet van het internet: het kabelbestand als **Alle kabels** is aangevinkt, de aanlandingspunten als **Aanlandingspunten** is aangevinkt, en het verbindingenbestand als **Verbindingen over land** is aangevinkt | kabels 113.323 bytes; aanlandingspunten 38.160 bytes; verbindingen 480.561 bytes (de verbindingen van de ITU en de OFDS-tracés, 27 november 2026) | |
+| Je browser | van je Home Assistant, niet van het internet: het kabelbestand als **Alle kabels** is aangevinkt, de aanlandingspunten als **Aanlandingspunten** is aangevinkt, het verbindingenbestand als **Verbindingen over land** is aangevinkt, en de netwerkknooppunten als **Netwerkknooppunten** is aangevinkt | kabels 113.323 bytes; aanlandingspunten 38.160 bytes; verbindingen 535.970 bytes (de verbindingen van de ITU en de OFDS-tracés met hun teksten, 1 december 2026); netwerkknooppunten 41.460 bytes | |
 
-Vink **Verbindingen over land van de ITU** uit (**Herconfigureer**) om de
+Vink **Verbindingen over land** uit (**Herconfigureer**) om de
 wekelijkse ophaalbeurt te stoppen. Verwijder het item om alles te stoppen.
 
 De gedownloade bestanden worden bewaard in de map `.storage` van Home
@@ -656,14 +677,15 @@ weten op <https://github.com/StrausbergAutomationWorks/LiveTrackInternet/issues>
   gebruiker. Deze integratie tekent ze zoals de ITU ze publiceert, afgerond op
   3 decimalen (ongeveer 110 m), met herhaalde verbindingen van dezelfde soort
   één keer getekend.
-* **Glasvezeltracés over land**: de openbare gegevens van de Open Fibre Data
+* **Glasvezeltracés en netwerkknooppunten over land**: de openbare gegevens van de Open Fibre Data
   Standard, <https://ofds.info>, uit de repository van het project Open
   Telecoms Data <https://github.com/Open-Telecoms-Data/OFDS-public-data>.
   Opnieuw gepubliceerd met toestemming van Steve Song (Internet Society), die
   vroeg ofds.info als bron te vermelden; niet onder een open licentie en niet
-  gedekt door de MIT-licentie van deze repository. Deze integratie hield alleen
-  de lijnen en de bedrijfsstatus over, rondde ze af op 3 decimalen en
-  vereenvoudigde elke lijn binnen die afronding, met herhaalde tracés één keer
+  gedekt door de MIT-licentie van deze repository. Deze integratie hield de
+  lijnen en punten met hun namen (van het tracé of knooppunt, het netwerk en de
+  bedrijven die de gegevens noemen) en de bedrijfsstatus over, rondde ze af op
+  3 decimalen en vereenvoudigde elke lijn binnen die afronding, met herhaalde tracés één keer
   getekend ([CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md)).
 * **De plaatjes van de storingen** zijn getekend voor StrausbergAutomationWorks,
   onder de MIT-licentie.
@@ -674,7 +696,7 @@ weten op <https://github.com/StrausbergAutomationWorks/LiveTrackInternet/issues>
 
 ⚠ **Alleen voor niet-commercieel gebruik.** De storingsmeldingen, de
 kabelgegevens en de verbindingen van de ITU staan alleen niet-commercieel
-gebruik toe, en de OFDS-tracés worden met toestemming gedeeld, niet onder een
+gebruik toe, en de OFDS-gegevens worden met toestemming gedeeld, niet onder een
 open licentie. De code is MIT, maar de gegevens die ze toont, mogen niet
 commercieel worden gebruikt.
 
@@ -687,7 +709,8 @@ Welke licentie welk deel van deze repository dekt:
 **Voor ontwikkelaars:** de entiteiten volgen het gedeelde kaartcontract van
 Live Track, zodat elke module op één kaart verschijnt.
 `tools/build_cables.py` bouwt de kabelbestanden opnieuw uit de repository van
-Hotham, en `tools/build_ofds.py` de OFDS-tracés uit de openbare OFDS-gegevens. De tests draaien met `python -m unittest discover -s tests`.
+Hotham, en `tools/build_ofds.py` de OFDS-tracés en -knooppunten uit de openbare
+OFDS-gegevens. De tests draaien met `python -m unittest discover -s tests`.
 
 ---
 

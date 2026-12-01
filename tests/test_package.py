@@ -76,7 +76,8 @@ class TestPackage(unittest.TestCase):
         default, the view without sign-in, and every dialog naming the box."""
         src = (COMP / "sensor.py").read_text(encoding="utf-8")
         self.assertEqual(len(re.findall(r'^\s*self\.entity_id = f"sensor\.\{DOMAIN\}_terrestrial_links"$', src, re.M)), 1)
-        self.assertIn('name="ITU Broadband Maps"', src)
+        self.assertIn('name="Terrestrial networks"', src)                 # renamed 2026-12-01
+        self.assertIn('identifiers={(DOMAIN, f"{entry.entry_id}_itu")}', src)   # never changes
         const = load("const")
         self.assertIs(const.DEFAULT_ITU_LINKS, True)
         self.assertEqual(const.CONF_ITU_LINKS, "itu_links")

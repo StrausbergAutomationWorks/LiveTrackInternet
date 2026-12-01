@@ -7,8 +7,8 @@ Assistant, sur une seule carte.** Live Track Internet affiche sur votre carte
 Home Assistant les pannes d'internet que Cloudflare Radar enregistre partout
 dans le monde, avec leur cause. Il dessine aussi chaque câble sous-marin et ses
 points d'atterrissement, les liaisons en fibre et par faisceau hertzien entre
-les villes que l'UIT recense, et les tracés en fibre de 36 réseaux tirés des
-données publiques de l'Open Fibre Data Standard. Quand une panne nomme un
+les villes que l'UIT recense, et les tracés en fibre et points de présence de
+36 réseaux tirés des données publiques de l'Open Fibre Data Standard. Quand une panne nomme un
 câble, ce câble est dessiné en rouge.
 
 > **Live Track Internet est un module de Live Track**, une famille
@@ -73,7 +73,8 @@ carte. Toutes commencent **désactivées** : cochez une case pour l'afficher.
 |---|---|---|
 | **Tous les câbles** : chaque câble sous-marin, 608 en service et 105 prévus, en lignes fines ; un clic donne son nom, ses propriétaires, sa longueur et ses pays d'atterrissement | le monde entier | le jeu de données de Tristan Hotham tiré des données de câbles de TeleGeography, fourni avec l'intégration |
 | **Points d'atterrissement** : les 1 928 lieux où les câbles arrivent à terre, en petits points | le monde entier | le même |
-| **Liaisons terrestres** : liaisons en fibre et par faisceau hertzien entre les villes, à terre, dessinées en ligne droite d'un nœud au suivant, et tracés en fibre dessinés le long de leur chemin approximatif | les pays où l'UIT les a recueillies, et 36 réseaux dans 31 pays ([où](#où-il-fonctionne)) | ITU Broadband Maps (BBmaps), téléchargées par votre Home Assistant une fois par semaine ; les données publiques de l'Open Fibre Data Standard (OFDS), fournies avec l'intégration |
+| **Liaisons terrestres** : liaisons en fibre et par faisceau hertzien entre les villes, à terre, dessinées en ligne droite d'un nœud au suivant, et tracés en fibre dessinés le long de leur chemin approximatif ; cliquez sur un tracé en fibre pour son nom, son réseau et son opérateur | les pays où l'UIT les a recueillies, et 36 réseaux dans 31 pays ([où](#où-il-fonctionne)) | ITU Broadband Maps (BBmaps), téléchargées par votre Home Assistant une fois par semaine ; les données publiques de l'Open Fibre Data Standard (OFDS), fournies avec l'intégration |
+| **Points de présence** : les 2 927 lieux où ces 36 réseaux ont des équipements, en petits points ; cliquez sur l'un d'eux pour son nom, son réseau et son opérateur | 36 réseaux dans 31 pays ([où](#où-il-fonctionne)) | les données publiques de l'OFDS, fournies avec l'intégration |
 
 ### Activé par votre propre clé ou compte gratuit
 
@@ -99,7 +100,7 @@ Il s'obtient en quelques minutes : [pas à pas ci-dessous](#clés-gratuites-qui-
 | **Océanie** | environ 1 400 liaisons terrestres | ITU Broadband Maps | rien |
 | **Russie, Asie du Nord et de l'Est** | environ 1 500 liaisons terrestres | ITU Broadband Maps | rien |
 | **Asie du Sud et du Sud-Est** | environ 9 500 liaisons terrestres | ITU Broadband Maps | rien |
-| **31 pays sur six continents** | les tracés en fibre de 36 réseaux, environ 3 100 en tout | données publiques de l'OFDS | rien |
+| **31 pays sur six continents** | les tracés en fibre de 36 réseaux, environ 3 100 en tout, et leurs 2 927 points de présence | données publiques de l'OFDS | rien |
 
 Les nombres de liaisons ont été mesurés le 25 novembre 2026 et sont
 approximatifs : chaque liaison est comptée par sa première extrémité. L'UIT
@@ -204,10 +205,11 @@ version et redémarrez.
    ([comment en obtenir un](#clés-gratuites-qui-activent-davantage-pas-à-pas)).
    Laissez le champ vide pour n'afficher que les câbles et les liaisons ; vous
    pourrez ajouter un jeton plus tard.
-4. **Liaisons terrestres de l'UIT** : laissez la case cochée. Décochez-la si
+4. **Liaisons terrestres** : laissez la case cochée. Décochez-la si
    vous ne voulez pas que votre Home Assistant télécharge les liaisons auprès
    de l'UIT une fois par semaine (environ 1 Mo). La décocher retire toute la
-   couche Liaisons terrestres, tracés de l'OFDS compris.
+   couche Liaisons terrestres, tracés de l'OFDS compris, ainsi que la couche
+   Points de présence.
 5. Choisissez **Valider**.
 
 C'est tout. L'entrée s'appelle **Cloudflare Radar** avec un jeton, ou
@@ -216,20 +218,20 @@ dessinerait chaque panne deux fois, elle est donc refusée.
 
 * Les couches des câbles et des points d'atterrissement sont là tout de suite.
 * Avec un jeton, les pannes en cours apparaissent en moins d'une minute.
-* Dans la couche des liaisons terrestres, les tracés de l'OFDS sont là tout de
-  suite ; les liaisons de l'UIT apparaissent quelques minutes après la
+* Les points de présence et, dans la couche des liaisons terrestres, les tracés
+  de l'OFDS sont là tout de suite ; les liaisons de l'UIT apparaissent quelques minutes après la
   configuration, quand le premier téléchargement auprès de l'UIT est terminé.
 
 Chaque couche commence désactivée. Cochez-la dans le sélecteur de couches de la
 carte pour la voir
 ([Mettre la carte sur un tableau de bord](#mettre-la-carte-sur-un-tableau-de-bord)).
 
-### Changer plus tard le jeton ou la case UIT
+### Changer plus tard le jeton ou la case Liaisons terrestres
 
 1. Ouvrez **Paramètres → Appareils et services → Live Track Internet**.
 2. Ouvrez le menu à trois points de l'entrée et choisissez **Reconfigurer**.
 3. Collez un nouveau jeton, ou laissez le champ vide pour garder le jeton que
-   vous avez. Cochez ou décochez **Liaisons terrestres de l'UIT**.
+   vous avez. Cochez ou décochez **Liaisons terrestres**.
 4. Choisissez **Valider**.
 
 Pour retirer le jeton, supprimez l'entrée (**Supprimer** dans le même menu) et
@@ -307,7 +309,7 @@ règle `- domain: geo_location` de plus pour chaque source.
 
 * Le **sélecteur de couches** en haut à droite a une case pour chaque
   couche : **Câbles touchés**, **Tous les câbles**, **Points
-  d'atterrissement** et **Liaisons terrestres**. Le choix de chaque spectateur
+  d'atterrissement**, **Liaisons terrestres** et **Points de présence**. Le choix de chaque spectateur
   est gardé dans son propre navigateur.
 * Chaque panne est une image ronde de sa cause, avec le code à deux lettres du
   pays à côté. **Pointez** dessus pour voir où et pourquoi ; **cliquez** dessus
@@ -315,7 +317,9 @@ règle `- domain: geo_location` de plus pour chaque source.
   trafic de Cloudflare Radar pour chaque réseau, région ou pays que nomme la
   panne, à partir de la veille de son début (quatre liens au plus).
 * **Cliquez** sur un câble pour son nom, ses propriétaires, sa longueur et ses
-  pays d'atterrissement. Les liaisons terrestres ne sont pas cliquables.
+  pays d'atterrissement, sur un tracé en fibre des données de l'OFDS pour son
+  nom, son réseau, son opérateur et son état, et sur un point de présence pour
+  la même chose. Les liaisons de l'UIT ne sont pas cliquables.
 * La **carte de filtre** (`custom:live-track-map-filter-card`) peut masquer les
   pannes selon leur cause.
 * Le crédit de chaque source apparaît dans la ligne d'attribution de la carte
@@ -495,14 +499,30 @@ distingue de la fibre.
 
 ⚠ L'UIT n'enregistre ni opérateur, ni nom, ni capacité, ni date pour une
 liaison : une liaison n'est donc pas cliquable, et aucune panne ne lui est
-rattachée. Les tracés de l'OFDS sont dessinés de la même façon : pas
-cliquables, et rattachés à aucune panne.
+rattachée.
+
+**Cliquez sur un tracé de l'OFDS** pour ce que les données de l'OFDS en disent :
+son nom, le réseau, l'opérateur (et le propriétaire du câble, quand c'est une
+autre société), s'il est en service, et le pays. Quand le nom ne dit pas quels
+lieux le tracé relie, la fenêtre le dit. Aucune panne n'est rattachée non plus
+à un tracé de l'OFDS.
 
 Votre Home Assistant télécharge les liaisons de l'UIT une fois par semaine, à
 son propre jour et à sa propre heure, et les conserve. Si un téléchargement
 échoue ou revient incomplet, la dernière bonne copie reste, quel que soit son
 âge. Les tracés de l'OFDS sont fournis avec l'intégration et ne changent
 qu'avec une nouvelle version.
+
+### Points de présence
+
+Les 2 927 points de présence des mêmes 36 réseaux de l'OFDS, les lieux où un
+réseau a des équipements, en petits points : prune là où les données de l'OFDS
+disent que le point est en service, gris là où elles n'indiquent pas d'état.
+Cliquez sur un point pour son nom, son réseau, son opérateur et son état. Les
+lieux sont aussi approximatifs que les tracés. La couche a sa propre case,
+**Points de présence**, et suit la case **Liaisons terrestres** de la
+configuration : décochez celle-ci et cette couche disparaît aussi. Les données
+sont fournies avec l'intégration et ne changent qu'avec une nouvelle version.
 
 ---
 
@@ -514,13 +534,13 @@ qu'avec une nouvelle version.
 | `sensor.live_track_internet_cables_in_trouble` | **Submarine cables Câbles touchés** : combien de câbles une panne en cours nomme (avec le jeton seulement) |
 | `sensor.live_track_internet_all_cables` | **Submarine cables Tous les câbles** : le nombre de câbles, 713 |
 | `sensor.live_track_internet_landing_points` | **Submarine cables Points d'atterrissement** : le nombre de points d'atterrissement, 1 928 |
-| `sensor.live_track_internet_terrestrial_links` | **ITU Broadband Maps Liaisons terrestres** : combien de liaisons sont dessinées (seulement tant que **Liaisons terrestres de l'UIT** est cochée) |
+| `sensor.live_track_internet_terrestrial_links` | **Terrestrial networks Liaisons terrestres** : combien de liaisons et de tracés sont dessinés (seulement tant que **Liaisons terrestres** est cochée dans la configuration) |
+| `sensor.live_track_internet_points_of_presence` | **Terrestrial networks Points de présence** : le nombre de points de présence, 2 927 (seulement tant que **Liaisons terrestres** est cochée dans la configuration) |
 | `geo_location.outage_…` | un par panne en cours et par lieu, nommé d'après le numéro de fiche de Cloudflare (`geo_location.outage_1754`) ; il va et vient avec la fiche |
 
 Chaque marqueur porte `source: live_track_internet`, et son état est sa
 distance à votre domicile en kilomètres. Les capteurs sont rattachés à trois
-appareils : **Cloudflare Radar**, **Submarine cables** et **ITU Broadband
-Maps**.
+appareils : **Cloudflare Radar**, **Submarine cables** et **Terrestrial networks**.
 
 Les attributs du capteur des pannes : `open_records` (toutes les fiches en
 cours, y compris celles qui ne sont pas sur la carte), `not_on_map` et
@@ -543,8 +563,8 @@ base de données ne grossisse pas avec eux.
 **À propos de votre position.** Rien. La position de votre domicile ne sert
 que dans votre Home Assistant, à calculer la distance de chaque marqueur.
 Cloudflare reçoit votre jeton et la période de la requête ; l'UIT reçoit la
-demande de ses liaisons. Les données des câbles et les tracés de l'OFDS sont
-fournis avec l'intégration et ne sont pas téléchargés. Chaque service voit votre adresse
+demande de ses liaisons. Les données des câbles et les tracés et points de présence de
+l'OFDS sont fournis avec l'intégration et ne sont pas téléchargés. Chaque service voit votre adresse
 internet, comme tout site web.
 
 **Combien.** Tailles mesurées le 25 novembre 2026, sauf indication contraire
@@ -555,9 +575,9 @@ dans le tableau.
 | Cloudflare Radar, pannes | une requête toutes les 15 minutes, avec votre jeton : les fiches des dernières 24 heures | 447 octets transférés (une fiche) | un jeton refusé arrête les requêtes et vous en demande un nouveau. HTTP 429 : attend le temps que Cloudflare demande, ou 15 minutes, en doublant jusqu'à 2 heures. Autres erreurs : nouvel essai après 15, 30 et 60 minutes, puis toutes les 2 heures. La dernière bonne réponse est gardée 2 heures ; ensuite les marqueurs disparaissent |
 | Cloudflare Radar, lieux | les points centraux des pays une fois par jour ; le point d'une région la première fois qu'une fiche la nomme, puis conservé | la liste des pays : 36 905 octets (23 novembre 2026) | la copie que vous avez reste utilisée |
 | ITU Broadband Maps | toute la couche une fois par semaine, en 9 requêtes à 3 secondes d'intervalle, environ 36 secondes en tout | environ 0,9 Mo transférés (111 537 octets par tranche de 5 000 liaisons) | HTTP 429 : attend le temps que l'UIT demande, ou une heure, en doublant jusqu'à un jour. Autres erreurs : nouvel essai le lendemain. La dernière bonne copie reste |
-| Votre navigateur | depuis votre Home Assistant, pas depuis internet : le fichier des câbles quand **Tous les câbles** est cochée, les points d'atterrissement quand **Points d'atterrissement** est cochée, et le fichier des liaisons quand **Liaisons terrestres** est cochée | câbles 113 323 octets ; points d'atterrissement 38 160 octets ; liaisons 480 561 octets (les liaisons de l'UIT et les tracés de l'OFDS, 27 novembre 2026) | |
+| Votre navigateur | depuis votre Home Assistant, pas depuis internet : le fichier des câbles quand **Tous les câbles** est cochée, les points d'atterrissement quand **Points d'atterrissement** est cochée, le fichier des liaisons quand **Liaisons terrestres** est cochée, et les points de présence quand **Points de présence** est cochée | câbles 113 323 octets ; points d'atterrissement 38 160 octets ; liaisons 535 970 octets (les liaisons de l'UIT et les tracés de l'OFDS avec leurs textes, 1er décembre 2026) ; points de présence 41 460 octets | |
 
-Décochez **Liaisons terrestres de l'UIT** (**Reconfigurer**) pour arrêter le
+Décochez **Liaisons terrestres** (**Reconfigurer**) pour arrêter le
 téléchargement hebdomadaire. Supprimez l'entrée pour tout arrêter.
 
 Les fichiers téléchargés sont gardés dans le dossier `.storage` de Home
@@ -674,14 +694,15 @@ langue ? Dites-le-nous sur
   télécharge les liaisons pour son propre utilisateur. Cette intégration les
   dessine telles que l'UIT les publie, arrondies à 3 décimales (environ 110 m),
   les liaisons répétées du même genre n'étant dessinées qu'une fois.
-* **Tracés en fibre terrestres** : les données publiques de l'Open Fibre Data
+* **Tracés en fibre et points de présence terrestres** : les données publiques de l'Open Fibre Data
   Standard, <https://ofds.info>, du dépôt du projet Open Telecoms Data
   <https://github.com/Open-Telecoms-Data/OFDS-public-data>. Republiées avec la
   permission de Steve Song (Internet Society), qui a demandé que ofds.info soit
   cité comme source ; pas sous licence libre, et non couvertes par la licence
-  MIT de ce dépôt. Cette intégration n'a gardé que les lignes et l'état de
-  service, les a arrondies à 3 décimales et a simplifié chacune dans la limite
-  de cet arrondi, les tracés répétés n'étant dessinés qu'une fois
+  MIT de ce dépôt. Cette intégration a gardé les lignes et les points avec
+  leurs noms (du tracé ou du point, du réseau et des sociétés que les données
+  nomment) et l'état de service, les a arrondis à 3 décimales et a simplifié
+  chaque ligne dans la limite de cet arrondi, les tracés répétés n'étant dessinés qu'une fois
   ([CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md)).
 * **Les images des pannes** ont été dessinées pour StrausbergAutomationWorks,
   sous licence MIT.
@@ -691,7 +712,7 @@ langue ? Dites-le-nous sur
 
 ⚠ **Usage non commercial seulement.** Les relevés de pannes, les données des
 câbles et les liaisons de l'UIT n'autorisent qu'un usage non commercial, et les
-tracés de l'OFDS sont partagés sur permission, pas sous licence libre. Le code
+données de l'OFDS sont partagées sur permission, pas sous licence libre. Le code
 est sous MIT, mais les données qu'il affiche ne peuvent pas être utilisées à
 des fins commerciales.
 
@@ -703,8 +724,8 @@ licence couvre quelle partie de ce dépôt : [ATTRIBUTION.md](ATTRIBUTION.md).
 **Pour les développeurs :** les entités suivent le contrat de carte commun de
 Live Track, si bien que chaque module s'affiche sur une seule carte.
 `tools/build_cables.py` reconstruit les fichiers des câbles depuis le dépôt de
-Hotham, et `tools/build_ofds.py` les tracés de l'OFDS depuis ses données
-publiques. Les tests se lancent avec `python -m unittest discover -s tests`.
+Hotham, et `tools/build_ofds.py` les tracés et points de présence de l'OFDS
+depuis ses données publiques. Les tests se lancent avec `python -m unittest discover -s tests`.
 
 ---
 

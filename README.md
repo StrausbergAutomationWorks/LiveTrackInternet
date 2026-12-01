@@ -6,8 +6,9 @@
 map.** Live Track Internet puts the internet outages that Cloudflare Radar
 records anywhere in the world on your Home Assistant map, with their cause. It
 also draws every submarine cable and its landing points, the fibre and
-microwave links between towns that the ITU records, and the fibre routes of
-36 networks from the Open Fibre Data Standard's public data. When an outage
+microwave links between towns that the ITU records, and the fibre routes and
+points of presence of 36 networks from the Open Fibre Data Standard's public
+data. When an outage
 names a cable, that cable is drawn in red.
 
 > **Live Track Internet is one module of Live Track**, a family of Home
@@ -69,7 +70,8 @@ them start **off**: tick a box to show it.
 |---|---|---|
 | **All cables**: every submarine cable, 608 in service and 105 planned, as thin lines; click one for its name, owners, length and landing countries | the whole world | Tristan Hotham's dataset of TeleGeography's cable data, shipped with the integration |
 | **Landing points**: the 1,928 places where cables come ashore, as small dots | the whole world | the same |
-| **Terrestrial links**: fibre and microwave links between towns on land, drawn straight from one node to the next, and fibre routes drawn along their approximate path | the countries where the ITU has collected them, and 36 networks in 31 countries ([where](#where-it-works)) | ITU Broadband Maps (BBmaps), fetched by your Home Assistant once a week; the Open Fibre Data Standard's public data (OFDS), shipped with the integration |
+| **Terrestrial links**: fibre and microwave links between towns on land, drawn straight from one node to the next, and fibre routes drawn along their approximate path; click a fibre route for its name, network and operator | the countries where the ITU has collected them, and 36 networks in 31 countries ([where](#where-it-works)) | ITU Broadband Maps (BBmaps), fetched by your Home Assistant once a week; the Open Fibre Data Standard's public data (OFDS), shipped with the integration |
+| **Points of presence**: the 2,927 places where those 36 networks have equipment, as small dots; click one for its name, network and operator | 36 networks in 31 countries ([where](#where-it-works)) | the OFDS public data, shipped with the integration |
 
 ### Switched on by your own free key or account
 
@@ -95,7 +97,7 @@ It takes a few minutes to get: [step by step below](#free-keys-that-switch-on-mo
 | **Oceania** | about 1,400 terrestrial links | ITU Broadband Maps | nothing |
 | **Russia, North and East Asia** | about 1,500 terrestrial links | ITU Broadband Maps | nothing |
 | **South and South-East Asia** | about 9,500 terrestrial links | ITU Broadband Maps | nothing |
-| **31 countries on six continents** | the fibre routes of 36 networks, about 3,100 in all | OFDS public data | nothing |
+| **31 countries on six continents** | the fibre routes of 36 networks, about 3,100 in all, and their 2,927 points of presence | OFDS public data | nothing |
 
 The link counts were measured on 25 November 2026 and are rough: each link is
 counted by its first end. ITU publishes about 40,000 links in all. The OFDS
@@ -192,10 +194,10 @@ To update by hand, replace the folder with the new release's and restart.
 3. **Cloudflare API token**: paste your token if you have one
    ([how to get one](#free-keys-that-switch-on-more-step-by-step)). Leave it
    empty to show the cables and links only; you can add a token later.
-4. **Terrestrial links from ITU**: keep it ticked. Untick it if you do not want
+4. **Terrestrial links**: keep it ticked. Untick it if you do not want
    your Home Assistant to fetch the links from the ITU once a week (about
    1 MB). Unticking it removes the whole Terrestrial links layer, the OFDS
-   routes with it.
+   routes with it, and the Points of presence layer.
 5. Choose **Submit**.
 
 That is all. The entry is titled **Cloudflare Radar** with a token, or
@@ -204,19 +206,19 @@ draw every outage twice, so it is refused.
 
 * The cable and landing-point layers are there at once.
 * With a token, open outages appear within a minute.
-* In the terrestrial links layer, the OFDS routes are there at once; the
-  ITU's links appear a few minutes after setup, when the first fetch from the
+* The points of presence, and the OFDS routes in the terrestrial links layer,
+  are there at once; the ITU's links appear a few minutes after setup, when the first fetch from the
   ITU has finished.
 
 Every layer starts off. Tick it in the map's layer control to see it
 ([Put the map on a dashboard](#put-the-map-on-a-dashboard)).
 
-### Change the token or the ITU box later
+### Change the token or the Terrestrial links box later
 
 1. Open **Settings → Devices & services → Live Track Internet**.
 2. Open the entry's three-dot menu and choose **Reconfigure**.
 3. Paste a new token, or leave the field empty to keep the token you have.
-   Tick or untick **Terrestrial links from ITU**.
+   Tick or untick **Terrestrial links**.
 4. Choose **Submit**.
 
 To remove the token, delete the entry (**Delete** in the same menu) and add
@@ -287,15 +289,17 @@ Other Live Track modules go in `entity_filter` the same way: one more
 **On the map:**
 
 * The **layer control** at the top right has a box for each layer: **Cables in
-  trouble**, **All cables**, **Landing points** and **Terrestrial links**.
+  trouble**, **All cables**, **Landing points**, **Terrestrial links** and
+  **Points of presence**.
   Each viewer's choice is kept in their own browser.
 * Each outage is a round picture of its cause with the country's two-letter
   code beside it. **Point at** it to see where and why; **click** it for
   Cloudflare's description, a link to the report, and Cloudflare Radar's
   traffic page for each network, region or country it names, from the day
   before the outage began (at most four links).
-* **Click** a cable for its name, owners, length and landing countries.
-  Terrestrial links are not clickable.
+* **Click** a cable for its name, owners, length and landing countries. Click
+  a fibre route from the OFDS data for its name, network, operator and status,
+  and a point of presence for the same. The ITU's links are not clickable.
 * The **filter card** (`custom:live-track-map-filter-card`) can hide outages by
   cause.
 * The credit of each source appears in the map's attribution line while its
@@ -461,13 +465,28 @@ directions.
 rather than yellow; the black edge is what tells them apart from fibre.
 
 ⚠ The ITU records no operator, name, capacity or date for a link, so a link is
-not clickable, and no outage is tied to one. The OFDS routes are drawn the
-same way: not clickable, and not tied to an outage.
+not clickable, and no outage is tied to one.
+
+**Click an OFDS route** for what the OFDS data says about it: its name, the
+network, the operator (and the cable owner, when that is another company),
+whether it is in operation, and the country. Where the name does not say which
+places the route joins, the popup does. No outage is tied to an OFDS route
+either.
 
 Your Home Assistant fetches the ITU's links once a week, on its own weekday
 and hour, and keeps them. If a fetch fails or comes back incomplete, the last
 good copy stays, however old. The OFDS routes are shipped with the
 integration and change only with a release.
+
+### Points of presence
+
+The 2,927 points of presence of the same 36 OFDS networks, the places where a
+network has equipment, as small dots: plum where the OFDS data says the point
+is in operation, grey where it gives no status. Click a dot for its name,
+network, operator and status. The places are as approximate as the routes.
+The layer has its own box, **Points of presence**, and goes with the
+**Terrestrial links** box in the setup: untick that and this layer goes too.
+The data is shipped with the integration and changes only with a release.
 
 ---
 
@@ -479,12 +498,13 @@ integration and change only with a release.
 | `sensor.live_track_internet_cables_in_trouble` | **Submarine cables Cables in trouble**: how many cables an open outage names (with the token only) |
 | `sensor.live_track_internet_all_cables` | **Submarine cables All cables**: the number of cables, 713 |
 | `sensor.live_track_internet_landing_points` | **Submarine cables Landing points**: the number of landing points, 1,928 |
-| `sensor.live_track_internet_terrestrial_links` | **ITU Broadband Maps Terrestrial links**: how many links are drawn (only while **Terrestrial links from ITU** is ticked) |
+| `sensor.live_track_internet_terrestrial_links` | **Terrestrial networks Terrestrial links**: how many links and routes are drawn (only while **Terrestrial links** is ticked in the setup) |
+| `sensor.live_track_internet_points_of_presence` | **Terrestrial networks Points of presence**: the number of points of presence, 2,927 (only while **Terrestrial links** is ticked in the setup) |
 | `geo_location.outage_…` | one per open outage and place, named from Cloudflare's record number (`geo_location.outage_1754`); it comes and goes with the record |
 
 Each marker carries `source: live_track_internet`, and its state is its
 distance from your home in kilometres. The sensors sit on three devices:
-**Cloudflare Radar**, **Submarine cables** and **ITU Broadband Maps**.
+**Cloudflare Radar**, **Submarine cables** and **Terrestrial networks**.
 
 The outage sensor's attributes: `open_records` (every open record, those not
 on the map included), `not_on_map` and `last_success`.
@@ -505,8 +525,8 @@ them.
 **About your location.** Nothing. Your home's location is used only inside
 your Home Assistant, to work out each marker's distance. Cloudflare receives
 your token and the time window of the request; the ITU receives the request
-for its links. The cable data and the OFDS routes are shipped with the
-integration and are not downloaded. Each service sees your internet address, as any website does.
+for its links. The cable data and the OFDS routes and points of presence are
+shipped with the integration and are not downloaded. Each service sees your internet address, as any website does.
 
 **How much.** Sizes measured on 25 November 2026, unless the table says
 otherwise.
@@ -516,9 +536,9 @@ otherwise.
 | Cloudflare Radar, outages | one request every 15 minutes, with your token: the records of the last 24 hours | 447 bytes on the wire (one record) | a refused token stops the requests and asks you for a new one. HTTP 429: waits as long as Cloudflare asks, or 15 minutes, doubling up to 2 hours. Other errors: tried again after 15, 30 and 60 minutes, then every 2 hours. The last good answer is kept for 2 hours; after that the markers go |
 | Cloudflare Radar, places | the countries' centre points once a day; a region's point the first time a record names it, then kept | the country list: 36,905 bytes (23 November 2026) | the copy you have stays in use |
 | ITU Broadband Maps | the whole layer once a week, in 9 requests 3 seconds apart, about 36 seconds in all | about 0.9 MB on the wire (111,537 bytes for each 5,000 links) | HTTP 429: waits as long as the ITU asks, or an hour, doubling up to a day. Other errors: tried again the next day. The last good copy stays |
-| Your browser | from your Home Assistant, not from the internet: the cable file when **All cables** is ticked, the landing points when **Landing points** is ticked, and the links file when **Terrestrial links** is ticked | cables 113,323 bytes; landing points 38,160 bytes; links 480,561 bytes (the ITU's links and the OFDS routes, 27 November 2026) | |
+| Your browser | from your Home Assistant, not from the internet: the cable file when **All cables** is ticked, the landing points when **Landing points** is ticked, the links file when **Terrestrial links** is ticked, and the points of presence when **Points of presence** is ticked | cables 113,323 bytes; landing points 38,160 bytes; links 535,970 bytes (the ITU's links and the OFDS routes with their click text, 1 December 2026); points of presence 41,460 bytes | |
 
-Untick **Terrestrial links from ITU** (**Reconfigure**) to stop the weekly
+Untick **Terrestrial links** (**Reconfigure**) to stop the weekly
 fetch. Delete the entry to stop everything.
 
 The downloaded files are kept in Home Assistant's `.storage` folder under
@@ -626,14 +646,15 @@ Found a mistake in a translation, or need another language? Tell us at
   ITU's is shipped in this repository: each installation fetches the links for
   its own user. This integration draws them as ITU publishes them, rounded to
   3 decimals (about 110 m), with repeated links of the same kind drawn once.
-* **Terrestrial fibre routes**: the Open Fibre Data Standard's public data,
+* **Terrestrial fibre routes and points of presence**: the Open Fibre Data Standard's public data,
   <https://ofds.info>, from the Open Telecoms Data project's repository
   <https://github.com/Open-Telecoms-Data/OFDS-public-data>. Re-published with
   the permission of Steve Song (Internet Society), who asked that ofds.info be
   credited as the source; not under an open licence and not covered by this
-  repository's MIT licence. This integration kept only the lines and whether a
-  route is operational, rounded them to 3 decimals and simplified each to
-  within that rounding, with repeated routes drawn once
+  repository's MIT licence. This integration kept the lines and points with
+  their names (of the route or point, its network and the organisations the
+  data names) and whether each is operational, rounded them to 3 decimals and
+  simplified each line to within that rounding, with repeated routes drawn once
   ([CREDIT.md](custom_components/live_track_internet/ofds/CREDIT.md)).
 * **The outage pictures** were drawn for StrausbergAutomationWorks, under the
   MIT licence.
@@ -642,7 +663,7 @@ Found a mistake in a translation, or need another language? Tell us at
   nathan-gs, MIT. Its map tiles and their credits are in its README.
 
 ⚠ **Non-commercial use only.** The outage records, the cable data and the
-ITU's links allow non-commercial use only, and the OFDS routes are shared by
+ITU's links allow non-commercial use only, and the OFDS data is shared by
 permission, not under an open licence. The code is MIT, but the data it shows
 may not be used commercially.
 
@@ -653,8 +674,8 @@ covers which part of this repository: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 **For developers:** the entities follow the shared Live Track map contract,
 so every module renders on one map. `tools/build_cables.py` rebuilds the cable
-files from Hotham's repository, and `tools/build_ofds.py` the OFDS routes from
-the OFDS public data. The tests run with
+files from Hotham's repository, and `tools/build_ofds.py` the OFDS routes and
+points of presence from the OFDS public data. The tests run with
 `python -m unittest discover -s tests`.
 
 ---
