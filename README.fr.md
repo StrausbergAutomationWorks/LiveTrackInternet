@@ -24,7 +24,7 @@ câble, ce câble est dessiné en rouge.
 > [Proposez-le](#aidez-le-à-grandir), ou ajoutez-le vous-même : nous vous
 > aiderons à le faire.
 
-**État : 0.4.0, publié.** Dans le catalogue du Marketplace ([l'installer
+**État : 0.4.1, publié.** Dans le catalogue du Marketplace ([l'installer
 ci-dessous](#installation-pas-à-pas)).
 
 Œuvre originale de StrausbergAutomationWorks. Sans lien avec, ni approbation

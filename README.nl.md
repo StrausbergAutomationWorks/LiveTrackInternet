@@ -22,7 +22,7 @@ Data Standard. Als een storing een kabel noemt, wordt die kabel rood getekend.
 > Ontbreekt er iets? [Stel het voor](#help-het-groeien), of voeg het zelf toe:
 > we helpen je daarbij.
 
-**Status: 0.4.0, uitgebracht.** In de catalogus van de Marktplaats ([installeer
+**Status: 0.4.1, uitgebracht.** In de catalogus van de Marktplaats ([installeer
 het hieronder](#installeren-stap-voor-stap)).
 
 Eigen werk van StrausbergAutomationWorks. Niet verbonden met, of

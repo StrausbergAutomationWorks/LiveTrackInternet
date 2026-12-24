@@ -19,7 +19,7 @@ Standard）公开数据中 36 个网络的光纤线路和网络接入点。当�
 > 中心）。缺少什么吗？[提出建议](#帮助它成长)，或者自己添加：我们会帮助你
 > 完成。
 
-**状态：0.4.0，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
+**状态：0.4.1，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
 
 StrausbergAutomationWorks 的原创作品。与 Cloudflare、Tristan Hotham、
 TeleGeography、国际电信联盟（ITU）、互联网协会（Internet Society）、Open Telecoms

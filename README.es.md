@@ -22,7 +22,7 @@ Open Fibre Data Standard. Cuando un corte nombra un cable, ese cable se dibuja e
 > de datos). ¿Falta algo? [Sugiérelo](#ayúdanos-a-hacerlo-crecer), o añádelo tú
 > mismo: te ayudaremos a hacerlo.
 
-**Estado: 0.4.0, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.4.1, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalación-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con, ni respaldo de,

@@ -22,7 +22,7 @@ names a cable, that cable is drawn in red.
 > (internet exchanges and data centres are planned). Is something missing?
 > [Suggest it](#help-it-grow), or add it yourself: we will help you do it.
 
-**Status: 0.4.0, released.** In the Marketplace's catalog ([install it
+**Status: 0.4.1, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed

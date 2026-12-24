@@ -24,7 +24,7 @@ quel cavo viene disegnato in rosso.
 > [Suggeriscilo](#aiutaci-a-farlo-crescere), o aggiungilo tu: ti aiuteremo a
 > farlo.
 
-**Stato: 0.4.0, pubblicato.** Nel catalogo del Marketplace ([installalo più
+**Stato: 0.4.1, pubblicato.** Nel catalogo del Marketplace ([installalo più
 sotto](#installazione-passo-dopo-passo)).
 
 Opera originale di StrausbergAutomationWorks. Non affiliato con, né approvato

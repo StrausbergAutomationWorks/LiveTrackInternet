@@ -23,7 +23,7 @@ Kabel rot gezeichnet.
 > etwas? [Schlagen Sie es vor](#helfen-sie-mit-es-zu-erweitern), oder fügen Sie
 > es selbst hinzu: Wir helfen Ihnen dabei.
 
-**Status: 0.4.0, veröffentlicht.** Im Katalog des Marketplace ([Installation
+**Status: 0.4.1, veröffentlicht.** Im Katalog des Marketplace ([Installation
 unten](#installation-schritt-für-schritt)).
 
 Eigenes Werk von StrausbergAutomationWorks. Nicht verbunden mit oder
