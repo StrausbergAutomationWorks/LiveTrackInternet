@@ -22,7 +22,7 @@ Open Fibre Data Standard. Cuando un corte nombra un cable, ese cable se dibuja e
 > de datos). ¿Falta algo? [Sugiérelo](#ayúdanos-a-hacerlo-crecer), o añádelo tú
 > mismo: te ayudaremos a hacerlo.
 
-**Estado: 0.4.1, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.4.2, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalación-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con, ni respaldo de,
@@ -272,10 +272,18 @@ la tarjeta en la que dibuja cada módulo de Live Track. **Se instala con Live
 Track Internet**: nada que descargar, nada que copiar, ningún recurso que
 añadir.
 
-1. Abre un panel, elige el lápiz (**Editar panel de control**) y después
-   **Añadir tarjeta**.
-2. Baja hasta el final y elige **Manual**.
-3. Pega esto y elige **Guardar**:
+1. Abre **Configuración → Paneles de control** y elige **Añadir panel de
+   control**.
+2. En **Paneles de control de la comunidad**, elige **Live Track** y luego
+   **Crear**.
+
+Eso es todo: el panel tiene el mapa y, en su segunda pestaña, casillas para
+elegir lo que muestra. Los otros módulos de Live Track aparecen solos en el
+mismo mapa. Si **Live Track** no está en la lista, vuelve a cargar la página.
+
+**En un panel que ya tienes:** elige el lápiz (**Editar panel de control**),
+luego **Añadir tarjeta** y luego **Live Track Map Card**. O elige allí
+**Manual** y pega esto:
 
 ```yaml
 type: custom:live-track-map-card
@@ -284,11 +292,6 @@ entity_filter:
     - domain: geo_location
       attributes:
         source: live_track_internet
-      options:
-        display: attribute
-        attribute: marker_label
-  exclude:
-    - state: unavailable
 ```
 
 Las capas de los cables y los enlaces aparecen por sí solas. Los marcadores de

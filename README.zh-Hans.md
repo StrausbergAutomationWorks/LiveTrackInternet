@@ -19,7 +19,7 @@ Standard）公开数据中 36 个网络的光纤线路和网络接入点。当�
 > 中心）。缺少什么吗？[提出建议](#帮助它成长)，或者自己添加：我们会帮助你
 > 完成。
 
-**状态：0.4.1，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
+**状态：0.4.2，已发布。** 已在 Marketplace 的目录中（[安装方法见下文](#安装步骤)）。
 
 StrausbergAutomationWorks 的原创作品。与 Cloudflare、Tristan Hotham、
 TeleGeography、国际电信联盟（ITU）、互联网协会（Internet Society）、Open Telecoms
@@ -244,9 +244,12 @@ Cloudflare 以中文显示页面，名称会不同。
 也就是每个 Live Track 模块都在其上绘制的卡片。**它随 Live Track Internet 一起
 安装**：无需下载，无需复制，也无需添加资源。
 
-1. 打开一个仪表盘，选择铅笔图标（**编辑仪表盘**），然后选择 **添加卡片**。
-2. 滚动到底部，选择 **手动**。
-3. 粘贴以下内容，然后选择 **保存**：
+1. 打开 **设置 → 仪表盘**，选择 **添加仪表盘**。
+2. 在 **社区仪表盘** 下选择 **Live Track**，然后选择 **创建**。
+
+这样就完成了：仪表盘里有地图，第二个标签页里有复选框，用来选择地图显示什么。其他 Live Track 模块会自动出现在同一张地图上。如果列表中没有 **Live Track**，请重新加载页面。
+
+**放到你已有的仪表盘上**：选择铅笔图标（**编辑仪表盘**），再选择 **添加卡片**，然后选择 **Live Track Map Card**。或者在那里选择 **手动**，粘贴以下内容：
 
 ```yaml
 type: custom:live-track-map-card
@@ -255,11 +258,6 @@ entity_filter:
     - domain: geo_location
       attributes:
         source: live_track_internet
-      options:
-        display: attribute
-        attribute: marker_label
-  exclude:
-    - state: unavailable
 ```
 
 光缆和链路图层会自动出现。中断标记通过上面的过滤器显示。
