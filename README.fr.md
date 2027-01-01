@@ -24,7 +24,7 @@ câble, ce câble est dessiné en rouge.
 > [Proposez-le](#aidez-le-à-grandir), ou ajoutez-le vous-même : nous vous
 > aiderons à le faire.
 
-**État : 0.4.1, publié.** Dans le catalogue du Marketplace ([l'installer
+**État : 0.4.2, publié.** Dans le catalogue du Marketplace ([l'installer
 ci-dessous](#installation-pas-à-pas)).
 
 Œuvre originale de StrausbergAutomationWorks. Sans lien avec, ni approbation
@@ -280,10 +280,19 @@ la carte sur laquelle dessine chaque module Live Track. **Elle est installée
 avec Live Track Internet** : rien à télécharger, rien à copier, aucune
 ressource à ajouter.
 
-1. Ouvrez un tableau de bord, choisissez le crayon (**Modifier le tableau de
-   bord**), puis **Ajouter une carte**.
-2. Faites défiler jusqu'en bas et choisissez **Manuel**.
-3. Collez ceci, et choisissez **Enregistrer** :
+1. Ouvrez **Paramètres → Tableaux de bord** et choisissez **Ajouter un tableau
+   de bord**.
+2. Sous **Tableaux de bord communautaires**, choisissez **Live Track**, puis
+   **Créer**.
+
+C'est tout : le tableau de bord contient la carte et, dans son deuxième onglet,
+des cases à cocher pour choisir ce qu'elle montre. Les autres modules Live
+Track apparaissent d'eux-mêmes sur la même carte. Si **Live Track** n'est pas
+dans la liste, rechargez la page.
+
+**Sur un tableau de bord que vous avez déjà :** choisissez le crayon
+(**Modifier le tableau de bord**), puis **Ajouter une carte**, puis **Live
+Track Map Card**. Ou choisissez-y **Manuel** et collez ceci :
 
 ```yaml
 type: custom:live-track-map-card
@@ -292,11 +301,6 @@ entity_filter:
     - domain: geo_location
       attributes:
         source: live_track_internet
-      options:
-        display: attribute
-        attribute: marker_label
-  exclude:
-    - state: unavailable
 ```
 
 Les couches des câbles et des liaisons apparaissent d'elles-mêmes. Les marqueurs

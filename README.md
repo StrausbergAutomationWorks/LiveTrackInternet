@@ -22,7 +22,7 @@ names a cable, that cable is drawn in red.
 > (internet exchanges and data centres are planned). Is something missing?
 > [Suggest it](#help-it-grow), or add it yourself: we will help you do it.
 
-**Status: 0.4.1, released.** In the Marketplace's catalog ([install it
+**Status: 0.4.2, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
@@ -262,9 +262,16 @@ The map is [LiveTrackMapCard](https://github.com/StrausbergAutomationWorks/LiveT
 the card every Live Track module draws on. **It is installed with Live Track
 Internet**: nothing to download, nothing to copy, no resource to add.
 
-1. Open a dashboard, choose the pencil (**Edit dashboard**), then **Add card**.
-2. Scroll to the bottom and choose **Manual**.
-3. Paste this, and choose **Save**:
+1. Open **Settings → Dashboards** and choose **Add dashboard**.
+2. Under **Community dashboards**, choose **Live Track**, then **Create**.
+
+That is all: the dashboard has the map and, on its second tab, checkboxes for
+what it shows. Other Live Track modules appear on the same map by themselves.
+If **Live Track** is not listed, reload the page.
+
+**On a dashboard you already have:** choose the pencil (**Edit dashboard**),
+then **Add card**, then **Live Track Map Card**. Or choose **Manual** there and
+paste this:
 
 ```yaml
 type: custom:live-track-map-card
@@ -273,11 +280,6 @@ entity_filter:
     - domain: geo_location
       attributes:
         source: live_track_internet
-      options:
-        display: attribute
-        attribute: marker_label
-  exclude:
-    - state: unavailable
 ```
 
 The cable and link layers appear by themselves. The outage markers come through
